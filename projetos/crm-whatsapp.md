@@ -20,6 +20,22 @@ Aplicação web de atendimento centralizado com caixa de entrada, gerenciamento 
 - Arquitetura serverless com Cloudflare Workers e D1.
 - Controle de acesso e contexto por empresa.
 
+## Interface real | ambiente de demonstração
+
+Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. Os nomes, as mensagens, as filas e os usuários exibidos são exemplos fictícios. Nenhuma mensagem foi enviada ao WhatsApp durante a captura.
+
+### Inbox e atendimento desktop
+
+Central de conversas com filtros, indicação de fila, histórico de mensagens, informações do contato e ações de transferência e encerramento.
+
+![Central de atendimento CRM com dados de demonstração](../assets/crm-inbox-desktop-demo.png)
+
+### Experiência mobile
+
+Lista de conversas e visualização do atendimento em tela de celular.
+
+<img src="../assets/crm-inbox-mobile-demo.png" width="310" alt="Inbox do CRM no celular com conversas fictícias"> <img src="../assets/crm-conversa-mobile-demo.png" width="310" alt="Conversa de demonstração do CRM no celular">
+
 ## Visão conceitual e arquitetura
 
 O CRM utiliza uma arquitetura serverless para centralizar mensagens, triagem e atendimento humano. A aplicação tem interface React e TypeScript, API Hono em Cloudflare Workers e banco Cloudflare D1. O modelo prevê empresas, usuários, departamentos e canais separados.

@@ -20,6 +20,28 @@ Aplicação responsiva para cadastro de clientes e equipamentos, criação de pr
 - Acompanhamento de orçamentos aprovados, recusados e em análise.
 - Interface responsiva para uso no computador e celular.
 
+## Interface real | ambiente de demonstração
+
+Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. Os clientes, equipamentos, valores e ordens apresentados são exemplos fictícios.
+
+### Dashboard comercial
+
+Indicadores mensais, distribuição das situações dos orçamentos e valores por categoria.
+
+![Dashboard comercial ATGS com dados fictícios](../assets/orcamentos-dashboard-demo.png)
+
+### Elaboração de orçamento
+
+Cadastro dos dados do cliente, equipamento, modelo, número de série e acessórios.
+
+![Editor de orçamento ATGS com dados fictícios](../assets/orcamentos-editor-demo.png)
+
+### Diagnóstico, peças e serviços
+
+Composição do orçamento com avaliação técnica, itens, quantidades, valores e total, incluindo a ação de impressão ou PDF disponível na interface.
+
+![Composição de itens e diagnóstico do orçamento de demonstração](../assets/orcamentos-itens-demo.png)
+
 ## Visão conceitual e arquitetura
 
 Sistema independente para organizar o atendimento técnico e a elaboração de propostas. A aplicação utiliza frontend web responsivo, Cloudflare Pages Functions, D1 e geração de documento pelo navegador.

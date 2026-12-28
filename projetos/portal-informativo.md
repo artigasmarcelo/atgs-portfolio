@@ -20,6 +20,22 @@ Portal web responsivo com diretório de serviços, pesquisa, organização de in
 - Compartilhamento de informações com links.
 - Hospedagem em Cloudflare Pages.
 
+## Interface real | ambiente de demonstração
+
+Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. A marca e o nome da comunidade foram anonimizados; todos os registros de serviços, unidades e indicações são fictícios.
+
+### Diretório de serviços desktop
+
+Consulta em tabela com busca, filtros por tipo, ordenação e identificação de indicações externas.
+
+![Diretório de serviços do portal comunitário anonimizado](../assets/portal-servicos-desktop-demo.png)
+
+### Versão mobile
+
+Listagem resumida e detalhes de um serviço com opções de compartilhamento.
+
+<img src="../assets/portal-servicos-mobile-demo.png" width="310" alt="Portal de serviços no celular com registros fictícios"> <img src="../assets/portal-detalhes-mobile-demo.png" width="310" alt="Detalhes de serviço fictício no celular">
+
 ## Visão conceitual e arquitetura
 
 Portal responsivo com frontend HTML, CSS e JavaScript, hospedagem Cloudflare Pages, API em Pages Functions e dados compartilhados em D1. A consulta pública e a administração autenticada possuem responsabilidades diferentes.

@@ -20,6 +20,22 @@ Sistema web com gestão de produtos, estoque, registros financeiros, contas a pa
 - Separação de ambientes de desenvolvimento, homologação e produção.
 - Rotinas de backup e armazenamento de arquivos.
 
+## Interface real | ambiente de demonstração
+
+Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. A identificação do cliente foi substituída por um nome genérico. As imagens apresentam os módulos em execução isolada, sem acesso ao banco comercial.
+
+### Resumo financeiro
+
+Indicadores do período, valores pagos e recebidos, saldos pendentes e acompanhamento visual das movimentações. Todos os valores são fictícios.
+
+![Resumo financeiro do sistema de gestão com valores de demonstração](../assets/gestao-financeiro-dashboard-demo.png)
+
+### Auditoria administrativa
+
+Indicadores de atividades e lista de eventos por usuário, módulo, ação e referência. Os registros não correspondem a operações reais.
+
+![Painel de auditoria administrativa com registros fictícios](../assets/gestao-auditoria-demo.png)
+
 ## Visão conceitual e arquitetura
 
 A plataforma organiza o ciclo de atendimento técnico de equipamentos, os registros comerciais e os controles financeiros. O projeto usa uma aplicação web com backend TypeScript em Cloudflare Workers, persistência D1 e armazenamento de fotos em R2.

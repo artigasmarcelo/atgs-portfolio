@@ -1,10 +1,12 @@
-# ATGS Tecnologia | Portfólio
+![ATGS Tecnologia | Marcelo Artigas](assets/atgs-banner.png)
+
+# Portfólio de soluções
 
 **Desenvolvimento de software · Integrações · Automação logística · Consultoria de TI**
 
 Soluções digitais para conectar sistemas, organizar processos e apoiar a operação de empresas.
 
-[Perfil profissional de Marcelo Artigas](https://github.com/artigasmarcelo)
+[Perfil profissional](https://github.com/artigasmarcelo) · [Projetos](#projetos-e-áreas-de-atuação) · [Tecnologias](#competências-técnicas)
 
 ---
 

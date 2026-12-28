@@ -19,15 +19,90 @@ Apoiar empresas no planejamento técnico e na preparação de integrações entr
 
 ## Arquitetura conceitual de referência
 
+O foco da consultoria é preparar as interfaces do WMS para a automação, definir responsabilidades entre sistemas, organizar os eventos e estabelecer critérios de integração e validação.
+
+### 1. Camadas e responsabilidades
+
 ```mermaid
 flowchart TD
-  A[ERP] <--> B[WMS]
-  B <--> C[Camada de integração]
-  C <--> D[WCS]
-  D <--> E[Sorters e equipamentos]
+    ERP["ERP<br/>Pedidos e informações empresariais"] <--> WMS["WMS<br/>Gestão de armazém e execução logística"]
+    WMS <--> INT["Interface de integração<br/>Contratos, validações e correlação"]
+    INT <--> WCS["WCS<br/>Coordenação da automação"]
+    WCS <--> CTRL["Controle de equipamentos<br/>Conforme fornecedor e arquitetura"]
+    CTRL <--> SORT["Sorter, leitura e transportadores"]
+    INT -.-> LOG["Monitoramento e registros de integração"]
+    WCS -.-> LOG
+
+    classDef business fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef equipment fill:#fef3c7,stroke:#d97706,color:#78350f
+    class ERP,WMS business
+    class INT,WCS,LOG integration
+    class CTRL,SORT equipment
 ```
 
-A arquitetura é ilustrativa: as interfaces e responsabilidades dependem dos equipamentos, dos sistemas existentes e do desenho operacional de cada cliente.
+| Camada | Responsabilidade de referência |
+| --- | --- |
+| ERP | Informações comerciais e administrativas, conforme escopo. |
+| WMS | Controle logístico, identificação de volumes, tarefas e confirmação da execução. |
+| Interface de integração | Contratos de comunicação, tradução de informações e rastreabilidade dos eventos. |
+| WCS | Coordenação da execução automatizada, destinos e retornos de operação. |
+| Equipamentos | Execução física, identificação, leitura e sinalização conforme tecnologia disponível. |
+
+### 2. Exemplo de fluxo de integração com sorter
+
+```mermaid
+sequenceDiagram
+    participant W as WMS
+    participant I as Interface de integração
+    participant C as WCS
+    participant S as Sorter
+    W->>I: Disponibilizar dados do volume ou tarefa
+    I->>C: Encaminhar identificação e destino
+    C-->>I: Retornar confirmação de recebimento
+    S->>C: Informar leitura ou evento
+    C->>S: Informar rota de execução conforme arquitetura
+    alt Classificação concluída
+        S-->>C: Resultado da execução
+        C-->>I: Evento de confirmação
+        I-->>W: Atualização do resultado logístico
+    else Exceção operacional
+        S-->>C: Evento de exceção
+        C-->>I: Motivo e referência do evento
+        I-->>W: Tratamento ou reconciliação
+    end
+```
+
+Este é um exemplo ilustrativo. O sentido da comunicação, a origem da decisão de roteamento, o formato das mensagens e o responsável por cada confirmação devem ser definidos com o fornecedor e o time responsável pelo WMS.
+
+### 3. Preparação técnica, testes e entregáveis
+
+```mermaid
+flowchart TD
+    A["Diagnóstico dos sistemas existentes"] --> B["Mapeamento do processo e eventos"]
+    B --> C["Definição de contratos e responsabilidades"]
+    C --> D["Recomendação de arquitetura"]
+    D --> E["Plano de cenários de teste"]
+    E --> F["Validação técnica e ajustes"]
+    F --> G["Documentação e preparação para integração"]
+    E -.-> H["Cenários de exceção<br/>Duplicidade, indisponibilidade e divergência"]
+    H --> F
+
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,C,D,E,F,G core
+    class H control
+```
+
+| Tema | Pontos de definição técnica |
+| --- | --- |
+| Interfaces | APIs, formatos de mensagens, autenticação e responsabilidades de cada sistema. |
+| Eventos | Identificação de volumes, destinos, confirmações, rejeições e estados operacionais. |
+| Confiabilidade | Correlação de mensagens, duplicidade, reprocessamento, indisponibilidade e reconciliação. |
+| Validação | Cenários normais, exceções, integração ponta a ponta e critérios de aceite. |
+| Documentação | Catálogo de interfaces, mapeamento de dados e eventos, decisões e recomendações. |
+
+A arquitetura é ilustrativa: as interfaces e responsabilidades dependem dos equipamentos, dos sistemas existentes e do desenho operacional de cada cliente. Os diagramas descrevem uma abordagem de consultoria e preparação técnica, não uma instalação específica já realizada.
 
 ## Entregáveis possíveis
 

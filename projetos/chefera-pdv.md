@@ -20,6 +20,18 @@ Sistema web com módulos para operação de balcão, mesas, delivery próprio, p
 - Integrações de pedidos e eventos com plataformas de delivery.
 - Validação de fluxos e auditoria de operações.
 
+## Interface real | ambiente de demonstração
+
+As capturas abaixo foram produzidas a partir dos componentes originais do Chefera, executados em uma prévia isolada com sessão e dados fictícios. A interface, o layout responsivo e os indicadores são os do projeto existente. A prévia não está conectada ao backend comercial, às plataformas de delivery ou a dados de clientes.
+
+### Dashboard desktop
+
+![Dashboard Chefera com dados fictícios no desktop](../assets/dashboard-chefera-demo.png)
+
+### Dashboard mobile
+
+<img src="../assets/dashboard-chefera-mobile-demo.png" width="300" alt="Dashboard Chefera responsivo com dados fictícios no celular">
+
 ## Visão conceitual
 
 ```mermaid

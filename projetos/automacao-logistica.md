@@ -17,6 +17,28 @@ Apoiar empresas no planejamento técnico e na preparação de integrações entr
 - Preparação de integrações com sorters e outras soluções de intralogística.
 - Planejamento de validação e tratamento de exceções.
 
+## Demonstração visual | interfaces conceituais
+
+As imagens abaixo são protótipos visuais originais criados para ilustrar possíveis interfaces de gestão de armazém, supervisão de automação e acompanhamento de integrações. Todos os indicadores, volumes, eventos e estados são fictícios. Não são capturas de sistemas de clientes, nem de uma implantação em produção.
+
+### WMS | Gestão e operação do armazém
+
+Exemplo de painel com indicadores de pedidos e volumes, ocupação de estoque, produtividade por hora e acompanhamento de ondas de separação até a expedição.
+
+![Protótipo conceitual WMS com indicadores de estoque, produtividade e ondas de separação](../assets/logistica-wms-conceito.png)
+
+### WCS | Supervisão do sorter
+
+Exemplo de supervisão com representação esquemática de esteira, leitura, volumes, chutes, ocupação de destinos e exceções operacionais. O desenho é funcional e não representa uma linha física específica nem permite comandar equipamentos.
+
+![Protótipo conceitual WCS com mapa de esteira, sorter, chutes e status de volumes](../assets/logistica-wcs-conceito.png)
+
+### Monitor de integração WMS e WCS
+
+Exemplo visual de acompanhamento de eventos entre sistemas, correlação de mensagens, confirmações, tratamento de exceções e estrutura ilustrativa de um contrato de dados. As mensagens e os estados não correspondem a uma API real de fornecedor.
+
+![Protótipo conceitual de monitor de integrações com rastreamento de eventos e exemplo de mensagem](../assets/logistica-events-conceito.png)
+
 ## Arquitetura conceitual de referência
 
 O foco da consultoria é preparar as interfaces do WMS para a automação, definir responsabilidades entre sistemas, organizar os eventos e estabelecer critérios de integração e validação.

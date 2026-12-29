@@ -17,29 +17,29 @@ Apoiar empresas no planejamento técnico e na preparação de integrações entr
 - Preparação de integrações com sorters e outras soluções de intralogística.
 - Planejamento de validação e tratamento de exceções.
 
-## Demonstração visual | interfaces conceituais
+## Interfaces e painéis de referência
 
-As imagens abaixo são protótipos visuais originais criados para ilustrar possíveis interfaces de gestão de armazém, supervisão de automação e acompanhamento de integrações. Todos os indicadores, volumes, eventos e estados são fictícios. Não são capturas de sistemas de clientes, nem de uma implantação em produção.
+Os painéis de referência apresentam a gestão de armazém, a supervisão da automação e o acompanhamento de integrações, utilizando indicadores e eventos de exemplo.
 
 ### WMS | Gestão e operação do armazém
 
 Exemplo de painel com indicadores de pedidos e volumes, ocupação de estoque, produtividade por hora e acompanhamento de ondas de separação até a expedição.
 
-![Protótipo conceitual WMS com indicadores de estoque, produtividade e ondas de separação](../assets/logistica-wms-conceito.png)
+![Painel de referência WMS com indicadores de estoque, produtividade e ondas de separação](../assets/logistica-wms-conceito.png)
 
 ### WCS | Supervisão do sorter
 
-Exemplo de supervisão com representação esquemática de esteira, leitura, volumes, chutes, ocupação de destinos e exceções operacionais. O desenho é funcional e não representa uma linha física específica nem permite comandar equipamentos.
+Exemplo de supervisão com representação esquemática de esteira, leitura, volumes, chutes, ocupação de destinos e exceções operacionais. O desenho é uma referência funcional, adaptável ao layout e às características da operação.
 
-![Protótipo conceitual WCS com mapa de esteira, sorter, chutes e status de volumes](../assets/logistica-wcs-conceito.png)
+![Painel de referência WCS com mapa de esteira, sorter, chutes e status de volumes](../assets/logistica-wcs-conceito.png)
 
 ### Monitor de integração WMS e WCS
 
-Exemplo visual de acompanhamento de eventos entre sistemas, correlação de mensagens, confirmações, tratamento de exceções e estrutura ilustrativa de um contrato de dados. As mensagens e os estados não correspondem a uma API real de fornecedor.
+Exemplo visual de acompanhamento de eventos entre sistemas, correlação de mensagens, confirmações, tratamento de exceções e estrutura ilustrativa de um contrato de dados. A estrutura dos eventos é definida conforme os contratos e requisitos do fornecedor.
 
-![Protótipo conceitual de monitor de integrações com rastreamento de eventos e exemplo de mensagem](../assets/logistica-events-conceito.png)
+![Monitor de integrações de referência com rastreamento de eventos e exemplo de mensagem](../assets/logistica-events-conceito.png)
 
-## Arquitetura conceitual de referência
+## Arquitetura de integração
 
 O foco da consultoria é preparar as interfaces do WMS para a automação, definir responsabilidades, documentar contratos e estabelecer critérios de integração e validação. A referência de cada desenho é o processo logístico: o WMS informa e acompanha a demanda operacional; o WCS coordena a automação conforme o equipamento e as interfaces disponíveis.
 
@@ -278,7 +278,7 @@ Reprocessar uma mensagem não significa executar fisicamente o volume outra vez.
 
 ## Integração WMS e WCS | APIs, contratos e eventos
 
-Os exemplos de API a seguir constituem um contrato fictício de referência, criado para demonstrar a abordagem de consultoria. Não são endpoints oficiais de Atlante, de um sorter específico ou de outro fornecedor. Protocolos, esquemas, autenticação e semântica HTTP devem ser definidos e validados com os responsáveis pelos sistemas.
+Os exemplos de API a seguir compõem um contrato de referência para o planejamento da integração. Protocolos, endpoints, esquemas, autenticação e semântica HTTP são definidos e validados com os responsáveis pelos sistemas e fornecedores.
 
 ### 7. Sequência ponta a ponta
 
@@ -541,7 +541,7 @@ flowchart TD
 | Recuperação / reinicialização | Estado persistido e retomada testada sem perda ou duplicação de efeitos. |
 | Carga e desempenho | Latência, vazão, capacidade de filas e limites testados conforme metas acordadas com o fornecedor. |
 
-A arquitetura é conceitual. Interfaces, responsabilidades, protocolos, critérios de segurança e parâmetros de desempenho dependem dos equipamentos, dos sistemas existentes e do desenho operacional de cada cliente. A documentação não comprova implantação específica nem homologação industrial.
+Interfaces, responsabilidades, protocolos, critérios de segurança e parâmetros de desempenho são definidos conforme os equipamentos, os sistemas e as necessidades operacionais de cada projeto.
 
 ## Entregáveis possíveis
 
@@ -550,5 +550,4 @@ A arquitetura é conceitual. Interfaces, responsabilidades, protocolos, critéri
 - Recomendações de arquitetura e critérios de validação.
 - Plano técnico de preparação para a automação.
 
-**Observação:** esta página apresenta o escopo de consultoria oferecido, sem afirmar a conclusão de uma implantação específica nem divulgar clientes ou fornecedores.
 

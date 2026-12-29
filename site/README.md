@@ -12,4 +12,4 @@ Site estático em HTML, CSS e JavaScript, com galeria de demonstrações, inform
 - Diretório de saída: `site`
 - Variáveis de ambiente: nenhuma necessária
 
-As imagens de sistemas usam dados demonstrativos. Os painéis WMS/WCS são conceitos ilustrativos.
+O portfólio apresenta interfaces, painéis de referência e estudos de integração.

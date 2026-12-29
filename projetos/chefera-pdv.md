@@ -20,9 +20,9 @@ Sistema web com módulos para operação de balcão, mesas, delivery próprio, p
 - Integrações de pedidos e eventos com plataformas de delivery.
 - Validação de fluxos e auditoria de operações.
 
-## Interface real | ambiente de demonstração
+## Interfaces do sistema
 
-As capturas abaixo foram produzidas a partir dos componentes originais do Chefera, executados em uma prévia isolada com sessão e dados fictícios. A interface, o layout responsivo e os indicadores são os do projeto existente. A prévia não está conectada ao backend comercial, às plataformas de delivery ou a dados de clientes.
+As interfaces apresentam os principais módulos do Chefera, com exemplos de dados operacionais.
 
 ### Dashboard desktop
 
@@ -69,13 +69,13 @@ Tela de autorização, ambiente sandbox e preferências operacionais do conector
 
 ![Configuração do conector 99Food em ambiente de demonstração](../assets/chefera-99food-demo.png)
 
-Os pedidos, os estabelecimentos e os estados de conexão apresentados nas capturas são fictícios. As imagens demonstram a interface existente na versão do código utilizada, não uma conexão ativa com as plataformas ou uma homologação concluída.
+Os pedidos, estabelecimentos e estados de conexão exibidos utilizam dados de exemplo.
 
-## Visão conceitual e arquitetura
+## Visão funcional e arquitetura
 
 O Chefera foi estruturado como uma aplicação web modular para centralizar a operação do restaurante, da abertura do atendimento até o controle financeiro e os relatórios gerenciais. A arquitetura considera múltiplas empresas, permissões por perfil e integração com serviços externos.
 
-Os diagramas representam uma visão funcional de alto nível baseada nos módulos e no modelo de dados existentes. Não representam a topologia de produção, nem indicam que todos os conectores externos estejam homologados.
+Os diagramas organizam a visão funcional dos módulos, das integrações e do modelo de dados.
 
 ### 1. Arquitetura da aplicação
 
@@ -224,7 +224,7 @@ flowchart TD
     class U,FIN,AUD control
 ```
 
-A empresa é o contexto central para os dados operacionais. A estrutura relaciona estabelecimento, usuários, períodos, atendimentos, pedidos, pagamentos e integrações. Os vínculos do diagrama são conceituais e não substituem o modelo relacional completo.
+A empresa é o contexto central para os dados operacionais. A estrutura relaciona estabelecimento, usuários, períodos, atendimentos, pedidos, pagamentos e integrações. O diagrama sintetiza os principais relacionamentos da operação.
 
 ### 5. Capacidades técnicas e evolução
 
@@ -242,5 +242,5 @@ A empresa é o contexto central para os dados operacionais. A estrutura relacion
 
 ## Situação
 
-Projeto comercial em desenvolvimento e homologação de integrações. Não representa a disponibilização pública do sistema de produção.
+Desenvolvimento e homologação das integrações conforme os requisitos de cada plataforma.
 

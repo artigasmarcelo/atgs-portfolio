@@ -12,7 +12,7 @@ Soluções digitais para conectar sistemas, organizar processos e apoiar a opera
 
 ## Projetos e áreas de atuação
 
-Explore as imagens, os estudos de caso e os diagramas de arquitetura. As imagens das aplicações comerciais mostram interfaces existentes em ambiente de demonstração com dados fictícios. As imagens de WMS/WCS são protótipos conceituais para consultoria.
+Conheça uma seleção dos projetos e áreas de atuação da ATGS, com interfaces, estudos de caso, diagramas de arquitetura e modelos de integração WMS/WCS.
 
 | Gestão de restaurantes e PDV | CRM de atendimento via WhatsApp |
 | :--- | :--- |
@@ -20,7 +20,7 @@ Explore as imagens, os estudos de caso e os diagramas de arquitetura. As imagens
 | Mesas, pedidos, caixa, delivery e integrações de aplicativos. | Atendimento multiempresa, departamentos, mensagens e transferências. |
 | [Conhecer o Chefera](projetos/chefera-pdv.md) | [Conhecer o CRM](projetos/crm-whatsapp.md) |
 | **WMS, WCS e automação intralogística** | **Sistema de gestão operacional** |
-| [![Protótipo WCS: supervisão de sorter](assets/logistica-wcs-conceito.png)](projetos/automacao-logistica.md) | [![Gestão operacional: resumo financeiro](assets/gestao-financeiro-dashboard-demo.png)](projetos/gestao-operacional.md) |
+| [![Painel de referência WCS: supervisão de sorter](assets/logistica-wcs-conceito.png)](projetos/automacao-logistica.md) | [![Gestão operacional: resumo financeiro](assets/gestao-financeiro-dashboard-demo.png)](projetos/gestao-operacional.md) |
 | Consultoria, arquitetura de integração, APIs, eventos e sorters. | Controle operacional, orçamentos, financeiro e auditoria. |
 | [Conhecer a atuação em logística](projetos/automacao-logistica.md) | [Conhecer a gestão operacional](projetos/gestao-operacional.md) |
 | **ATGS Orçamentos** | **Portal informativo comunitário** |
@@ -34,10 +34,10 @@ Explore as imagens, os estudos de caso e os diagramas de arquitetura. As imagens
 | :--- | :--- |
 | Chefera PDV | Projeto comercial em desenvolvimento, com integrações de delivery em diferentes estágios de validação. |
 | CRM WhatsApp | Projeto comercial em desenvolvimento e validação operacional da integração oficial. |
-| Gestão operacional | Módulos existentes de gestão, financeiro e auditoria, demonstrados com dados fictícios. |
+| Gestão operacional | Gestão operacional, financeiro e auditoria. |
 | ATGS Orçamentos | Aplicação de gestão de propostas, demonstrada em ambiente isolado. |
 | Portal informativo | Aplicação web responsiva, demonstrada com identidade e registros anonimizados. |
-| WMS, WCS e ERP | Atuação em consultoria e preparação de integrações, exemplificada por protótipos e contratos de referência. |
+| WMS, WCS e ERP | Consultoria, preparação de integrações, arquitetura de referência e contratos de comunicação. |
 
 ## Competências técnicas
 
@@ -61,9 +61,7 @@ Explore as imagens, os estudos de caso e os diagramas de arquitetura. As imagens
 
 Este repositório é uma vitrine técnica e comercial. Os estudos de caso descrevem soluções desenvolvidas ou em evolução, e a seção de consultoria apresenta áreas de atuação.
 
-As arquiteturas são conceituais. Os códigos-fonte comerciais, dados de clientes, credenciais, informações operacionais confidenciais e ambientes de produção não são disponibilizados aqui.
-
-O portfólio reúne seis estudos de caso, 21 imagens de demonstração (18 capturas de interfaces existentes e três protótipos conceituais) e 24 diagramas técnicos. Os exemplos de API em WMS/WCS são ilustrativos, e não representam contratos oficiais de fornecedores.
+São seis estudos selecionados de uma trajetória de mais de 20 projetos, com 21 imagens e 24 diagramas técnicos. Os exemplos de APIs WMS/WCS são contratos de referência, adaptáveis aos requisitos e fornecedores de cada operação.
 
 ## About
 

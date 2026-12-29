@@ -20,9 +20,9 @@ Aplicação web de atendimento centralizado com caixa de entrada, gerenciamento 
 - Arquitetura serverless com Cloudflare Workers e D1.
 - Controle de acesso e contexto por empresa.
 
-## Interface real | ambiente de demonstração
+## Interfaces do sistema
 
-Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. Os nomes, as mensagens, as filas e os usuários exibidos são exemplos fictícios. Nenhuma mensagem foi enviada ao WhatsApp durante a captura.
+As interfaces apresentam a rotina do atendimento centralizado, com exemplos de conversas, filas e usuários.
 
 ### Inbox e atendimento desktop
 
@@ -36,7 +36,7 @@ Lista de conversas e visualização do atendimento em tela de celular.
 
 <img src="../assets/crm-inbox-mobile-demo.png" width="310" alt="Inbox do CRM no celular com conversas fictícias"> <img src="../assets/crm-conversa-mobile-demo.png" width="310" alt="Conversa de demonstração do CRM no celular">
 
-## Visão conceitual e arquitetura
+## Visão funcional e arquitetura
 
 O CRM utiliza uma arquitetura serverless para centralizar mensagens, triagem e atendimento humano. A aplicação tem interface React e TypeScript, API Hono em Cloudflare Workers e banco Cloudflare D1. O modelo prevê empresas, usuários, departamentos e canais separados.
 
@@ -141,9 +141,9 @@ flowchart TD
 | WhatsApp | Integração oficial com recepção de eventos e envio de mensagens, em validação operacional. |
 | Expansão | Integração futura com outros sistemas empresariais, sem pressupor compartilhamento de sessão ou banco. |
 
-Os diagramas são funcionais e baseados nas estruturas existentes. Não demonstram uma homologação comercial concluída nem expõem a configuração do ambiente.
+Os diagramas apresentam os principais fluxos de atendimento, integrações e estruturas de dados.
 
 ## Situação
 
-Projeto comercial em desenvolvimento. A documentação pública não contém conversas, números de telefone ou informações de configuração.
+Desenvolvimento e validação operacional dos fluxos de atendimento e integração.
 

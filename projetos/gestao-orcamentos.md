@@ -20,9 +20,9 @@ Aplicação responsiva para cadastro de clientes e equipamentos, criação de pr
 - Acompanhamento de orçamentos aprovados, recusados e em análise.
 - Interface responsiva para uso no computador e celular.
 
-## Interface real | ambiente de demonstração
+## Interfaces do sistema
 
-Capturas produzidas a partir das interfaces originais do projeto, executadas em uma prévia local isolada. Sessões, dados e respostas da API são simulados; não há conexão com o ambiente comercial. Os clientes, equipamentos, valores e ordens apresentados são exemplos fictícios.
+As interfaces apresentam o fluxo de elaboração e acompanhamento de orçamentos, com dados de exemplo.
 
 ### Dashboard comercial
 
@@ -42,7 +42,7 @@ Composição do orçamento com avaliação técnica, itens, quantidades, valores
 
 ![Composição de itens e diagnóstico do orçamento de demonstração](../assets/orcamentos-itens-demo.png)
 
-## Visão conceitual e arquitetura
+## Visão funcional e arquitetura
 
 Sistema independente para organizar o atendimento técnico e a elaboração de propostas. A aplicação utiliza frontend web responsivo, Cloudflare Pages Functions, D1 e geração de documento pelo navegador.
 

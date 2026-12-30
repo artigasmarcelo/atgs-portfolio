@@ -1,0 +1,267 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chefera | Gestão de restaurantes e PDV | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>Chefera | Gestão de restaurantes e PDV</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Food service · Gestão empresarial · Integrações</p>
+<h2>Desafio</h2>
+<p>Centralizar a operação de restaurantes em uma aplicação que conecte atendimento, vendas, pedidos, mesas, caixa e delivery.</p>
+<h2>Solução</h2>
+<p>Sistema web com módulos para operação de balcão, mesas, delivery próprio, pedidos de aplicativos externos, gestão de produtos, clientes, usuários, permissões e relatórios.</p>
+<h2>Destaques técnicos</h2>
+<ul>
+<li>Frontend responsivo em React.</li>
+<li>Backend modular em NestJS com Prisma e PostgreSQL.</li>
+<li>Controle de acesso e isolamento entre empresas.</li>
+<li>Integrações de pedidos e eventos com plataformas de delivery.</li>
+<li>Validação de fluxos e auditoria de operações.</li>
+</ul>
+<h2>Interfaces do sistema</h2>
+<p>As interfaces apresentam os principais módulos do Chefera, com exemplos de dados operacionais.</p>
+<h3>Dashboard desktop</h3>
+<p><img src="../assets/dashboard-chefera-demo.png" alt="Dashboard Chefera com dados fictícios no desktop"></p>
+<h3>Dashboard mobile</h3>
+<img src="../assets/dashboard-chefera-mobile-demo.png" width="300" alt="Dashboard Chefera responsivo com dados fictícios no celular">
+
+<h3>Salão e gerenciamento de mesas</h3>
+<p>Visão das mesas do restaurante, com identificação de mesas livres, ocupadas ou aguardando pagamento, quantidade de pessoas e observações do atendimento.</p>
+<p><img src="../assets/chefera-salao-demo.png" alt="Salão Chefera com mesas em diferentes situações de atendimento e dados fictícios"></p>
+<h3>Central de pedidos por aplicativos</h3>
+<p>Lista de pedidos externos e acompanhamento do fluxo de atendimento. A versão demonstrada exibe o fluxo do iFood com pedidos fictícios.</p>
+<p><img src="../assets/chefera-pedidos-apps-demo.png" alt="Central de pedidos de aplicativos com dados fictícios"></p>
+<h3>Detalhamento de pedido iFood</h3>
+<p>Visualização dos itens e informações de um pedido de demonstração, com os controles disponíveis na interface original.</p>
+<p><img src="../assets/chefera-pedido-ifood-demo.png" alt="Detalhes de um pedido iFood fictício"></p>
+<h3>Integrações com plataformas de delivery</h3>
+<p>Painel de configuração dos conectores externos, exibindo a estrutura de integração e o estágio de desenvolvimento de cada plataforma.</p>
+<table>
+<thead>
+<tr>
+<th>Plataforma</th>
+<th>Situação do projeto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>iFood</td>
+<td>Fluxo de pedidos implementado, com validações de integração.</td>
+</tr>
+<tr>
+<td>99Food</td>
+<td>Em homologação, incluindo testes de retirada na loja.</td>
+</tr>
+<tr>
+<td>Keeta</td>
+<td>Integração prevista, ainda não finalizada.</td>
+</tr>
+<tr>
+<td>Uber</td>
+<td>Conector previsto para evolução futura.</td>
+</tr>
+</tbody></table>
+<p><img src="../assets/chefera-integracoes-demo.png" alt="Configurações de integração do Chefera com status ilustrativos"></p>
+<h3>Configuração 99Food</h3>
+<p>Tela de autorização, ambiente sandbox e preferências operacionais do conector, ainda em evolução. Nenhuma credencial ou identificação comercial é exibida.</p>
+<p><img src="../assets/chefera-99food-demo.png" alt="Configuração do conector 99Food em ambiente de demonstração"></p>
+<p>Os pedidos, estabelecimentos e estados de conexão exibidos utilizam dados de exemplo.</p>
+<h2>Visão funcional e arquitetura</h2>
+<p>O Chefera foi estruturado como uma aplicação web modular para centralizar a operação do restaurante, da abertura do atendimento até o controle financeiro e os relatórios gerenciais. A arquitetura considera múltiplas empresas, permissões por perfil e integração com serviços externos.</p>
+<p>Os diagramas organizam a visão funcional dos módulos, das integrações e do modelo de dados.</p>
+<h3>1. Arquitetura da aplicação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    U[&quot;Operadores, caixa, gerência e administração&quot;] --&gt; WEB[&quot;Frontend web responsivo&lt;br/&gt;React + TypeScript&quot;]
+    WEB --&gt; API[&quot;API REST&lt;br/&gt;NestJS + TypeScript&quot;]
+    API --&gt; AUTH[&quot;Autenticação, sessão e permissões&quot;]
+    AUTH --&gt; CONTEXT[&quot;Contexto da empresa&quot;]
+
+<pre><code>subgraph MOD[&amp;quot;Módulos de negócio&amp;quot;]
+    direction TB
+    OP[&amp;quot;Operação&amp;lt;br/&amp;gt;Períodos, salão, balcão e delivery&amp;quot;]
+    PED[&amp;quot;Pedidos e pagamentos&amp;lt;br/&amp;gt;Itens, contas e cancelamentos&amp;quot;]
+    CAD[&amp;quot;Cadastros&amp;lt;br/&amp;gt;Produtos, categorias e clientes&amp;quot;]
+    FIN[&amp;quot;Financeiro&amp;lt;br/&amp;gt;Caixa e movimentações&amp;quot;]
+    STORE[&amp;quot;Loja&amp;lt;br/&amp;gt;Estoque e vendas&amp;quot;]
+    REP[&amp;quot;Relatórios gerenciais&amp;quot;]
+    CONF[&amp;quot;Configurações&amp;lt;br/&amp;gt;Impressão e fiscal&amp;quot;]
+    INT[&amp;quot;Integrações externas&amp;quot;]
+end
+
+CONTEXT --&amp;gt; OP &amp;amp; PED &amp;amp; CAD &amp;amp; FIN &amp;amp; STORE &amp;amp; REP &amp;amp; CONF &amp;amp; INT
+CONTEXT --&amp;gt; AUD[&amp;quot;Auditoria e rastreabilidade&amp;quot;]
+OP &amp;amp; PED &amp;amp; CAD &amp;amp; FIN &amp;amp; STORE &amp;amp; REP &amp;amp; CONF &amp;amp; INT &amp;amp; AUD --&amp;gt; ORM[&amp;quot;Prisma ORM&amp;quot;]
+ORM --&amp;gt; DB[(&amp;quot;PostgreSQL&amp;lt;br/&amp;gt;Dados vinculados à empresa&amp;quot;)]
+INT &amp;lt;--&amp;gt; FOOD[&amp;quot;Plataformas de delivery&amp;quot;]
+CONF --&amp;gt; IMP[&amp;quot;Configuração de impressoras&amp;quot;]
+CONF -.-&amp;gt; FISC[&amp;quot;Emissão fiscal em evolução&amp;quot;]
+
+classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
+class WEB,API interface
+class AUTH,CONTEXT,OP,PED,CAD,FIN,STORE,REP,CONF,INT,AUD core
+class ORM,DB storage
+class FOOD,IMP,FISC external&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface</td>
+<td>Telas responsivas para operação, configurações, cadastros e acompanhamento gerencial.</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Validação de solicitações, regras de negócio e comunicação entre os módulos.</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Autenticação, contexto de sessão, permissões e identificação da empresa.</td>
+</tr>
+<tr>
+<td>Persistência</td>
+<td>Modelagem relacional, transações e evolução do banco por migrations com Prisma e PostgreSQL.</td>
+</tr>
+<tr>
+<td>Integrações</td>
+<td>Comunicação com plataformas de pedidos, tratamento de eventos, acompanhamento de status e registros de integração.</td>
+</tr>
+</tbody></table>
+<h3>2. Fluxo operacional do restaurante</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    START[&quot;Abertura da operação&lt;br/&gt;Período e caixa&quot;]
+    START --&gt; SAL[&quot;Salão&lt;br/&gt;Mesa e atendimento&quot;]
+    START --&gt; BAL[&quot;Balcão&quot;]
+    START --&gt; DEL[&quot;Delivery próprio&quot;]
+    START --&gt; APP[&quot;Aplicativos externos&quot;]
+
+<pre><code>SAL &amp;amp; BAL &amp;amp; DEL --&amp;gt; PED[&amp;quot;Pedido interno&amp;lt;br/&amp;gt;Produtos, itens e valores&amp;quot;]
+PED --&amp;gt; AT[&amp;quot;Acompanhamento do atendimento&amp;quot;]
+AT --&amp;gt; ACC[&amp;quot;Conta ou total do pedido&amp;quot;]
+ACC --&amp;gt; PAY[&amp;quot;Registro do pagamento&amp;quot;]
+PAY --&amp;gt; END[&amp;quot;Encerramento do atendimento&amp;quot;]
+END --&amp;gt; CASH[&amp;quot;Movimentações e fechamento de caixa&amp;quot;]
+CASH --&amp;gt; REPORT[&amp;quot;Relatórios de vendas, produtos,&amp;lt;br/&amp;gt;canais, pagamentos e caixa&amp;quot;]
+
+APP --&amp;gt; EXT[&amp;quot;Central de pedidos externos&amp;quot;]
+EXT --&amp;gt; STATE[&amp;quot;Recebimento e acompanhamento&amp;lt;br/&amp;gt;dos estados de cada plataforma&amp;quot;]
+STATE --&amp;gt; ACT[&amp;quot;Ações conforme o conector&amp;lt;br/&amp;gt;Confirmação, preparo e entrega&amp;quot;]
+
+PED -.-&amp;gt; PRINT[&amp;quot;Impressão configurável&amp;quot;]
+AT &amp;amp; PAY &amp;amp; CASH -.-&amp;gt; AUD[&amp;quot;Registros de auditoria&amp;quot;]
+
+classDef primary fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef external fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class START,SAL,BAL,DEL,PED,AT,ACC,PAY,END primary
+class APP,EXT,STATE,ACT external
+class PRINT,AUD,CASH,REPORT control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>A operação interna e os pedidos externos são apresentados em fluxos distintos. Cada plataforma de delivery possui seus próprios estados e regras de integração. O fechamento financeiro interno considera os lançamentos registrados no sistema, sem pressupor conciliação automática com todas as plataformas.</p>
+<h3>3. Integrações de delivery e estágio dos conectores</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    IF[&quot;iFood&lt;br/&gt;Fluxo implementado em validação&quot;] &lt;--&gt; IFC[&quot;Conector iFood&quot;]
+    N99[&quot;99Food&lt;br/&gt;Em homologação&quot;] &lt;--&gt; N99C[&quot;Conector 99Food&quot;]
+    K[&quot;Keeta&lt;br/&gt;Planejado&quot;] -.-&gt; FUT[&quot;Estrutura para expansão&quot;]
+    UB[&quot;Uber&lt;br/&gt;Previsto&quot;] -.-&gt; FUT
+
+<pre><code>IFC &amp;amp; N99C --&amp;gt; EVT[&amp;quot;Eventos e pedidos externos&amp;quot;]
+EVT --&amp;gt; STORE[(&amp;quot;Persistência de pedidos,&amp;lt;br/&amp;gt;eventos e estados externos&amp;quot;)]
+IFC &amp;amp; N99C --&amp;gt; LOG[&amp;quot;Logs e diagnóstico&amp;quot;]
+STORE --&amp;gt; VIEW[&amp;quot;Acompanhamento operacional&amp;lt;br/&amp;gt;Conforme suporte de cada conector&amp;quot;]
+VIEW --&amp;gt; ACT[&amp;quot;Ações permitidas por plataforma&amp;quot;]
+ACT --&amp;gt; IFC &amp;amp; N99C
+
+IFC &amp;lt;--&amp;gt; SHIP[&amp;quot;iFood Shipping&amp;lt;br/&amp;gt;Cotações, entregas e rastreamento&amp;quot;]
+FUT -.-&amp;gt; EVT
+
+classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef testing fill:#fef3c7,stroke:#d97706,color:#78350f
+classDef planned fill:#f1f5f9,stroke:#64748b,color:#334155
+classDef processing fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+class IF,IFC,SHIP active
+class N99,N99C testing
+class K,UB,FUT planned
+class EVT,STORE,LOG,VIEW,ACT processing&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>As ações disponíveis variam por provedor. O iFood possui fluxos de autorização, eventos, pedidos e logística em implementação e validação. O 99Food permanece em homologação. O suporte operacional completo e a liberação comercial de cada integração dependem das validações correspondentes. Keeta e Uber aparecem como possibilidades de expansão, não como integrações concluídas.</p>
+<h3>4. Organização dos dados e controle multiempresa</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    E[&quot;Empresa&quot;] --&gt; U[&quot;Usuários e perfis&quot;]
+    E --&gt; P[&quot;Períodos de operação&quot;]
+    E --&gt; M[&quot;Mesas&quot;]
+    E --&gt; CAT[&quot;Categorias e produtos&quot;]
+    E --&gt; C[&quot;Clientes&quot;]
+    E --&gt; FIN[&quot;Caixa e movimentações&quot;]
+    E --&gt; EXT[&quot;Integrações externas&quot;]
+    E --&gt; LOJA[&quot;Loja, estoque e vendas&quot;]
+    E --&gt; AUD[&quot;Auditoria&quot;]
+
+<pre><code>M --&amp;gt; AT[&amp;quot;Atendimentos&amp;quot;]
+P --&amp;gt; AT
+AT --&amp;gt; PED[&amp;quot;Pedidos&amp;quot;]
+CAN[&amp;quot;Atendimentos de balcão e delivery&amp;quot;] --&amp;gt; PED
+E --&amp;gt; CAN
+PED --&amp;gt; ITEM[&amp;quot;Itens do pedido&amp;quot;]
+CAT --&amp;gt; ITEM
+PED --&amp;gt; PG[&amp;quot;Pagamentos&amp;quot;]
+AT --&amp;gt; CONTA[&amp;quot;Contas de mesa&amp;quot;]
+CONTA --&amp;gt; PG
+EXT --&amp;gt; EXTP[&amp;quot;Eventos, pedidos externos e logs&amp;quot;]
+
+classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class E root
+class P,M,CAT,C,AT,PED,CAN,ITEM,PG,CONTA,EXT,EXTP,LOJA data
+class U,FIN,AUD control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>A empresa é o contexto central para os dados operacionais. A estrutura relaciona estabelecimento, usuários, períodos, atendimentos, pedidos, pagamentos e integrações. O diagrama sintetiza os principais relacionamentos da operação.</p>
+<h3>5. Capacidades técnicas e evolução</h3>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Recursos presentes no projeto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Operação</td>
+<td>Abertura e fechamento de períodos, gestão de mesas, balcão, delivery e pedidos.</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>Pagamentos, contas de mesa, movimentos e abertura/fechamento de caixa.</td>
+</tr>
+<tr>
+<td>Loja</td>
+<td>Cadastros de produtos, movimentação de estoque e vendas.</td>
+</tr>
+<tr>
+<td>Gestão</td>
+<td>Relatórios de vendas, produtos, canais, pagamentos, loja e caixa.</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Sessão, permissões, controle multiempresa e mecanismos de proteção de login.</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>Registro de operações e consultas de eventos de integração.</td>
+</tr>
+<tr>
+<td>Impressão</td>
+<td>Cadastro de impressoras, layout e destinos de impressão.</td>
+</tr>
+<tr>
+<td>Fiscal</td>
+<td>Configurações por estabelecimento, upload de certificado e testes de conexão; emissão fiscal ainda em evolução.</td>
+</tr>
+<tr>
+<td>Qualidade</td>
+<td>Testes automatizados de autenticação, permissões, operações, relatórios, integrações, impressão e fiscal, incluindo testes com PostgreSQL.</td>
+</tr>
+</tbody></table>
+<h2>Situação</h2>
+<p>Desenvolvimento e homologação das integrações conforme os requisitos de cada plataforma.</p>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

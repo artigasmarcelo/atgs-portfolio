@@ -1,0 +1,162 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CRM de atendimento via WhatsApp | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>CRM de atendimento via WhatsApp</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Atendimento empresarial · CRM · Integrações</p>
+<h2>Desafio</h2>
+<p>Organizar conversas de atendimento, distribuir solicitações entre departamentos e preservar um histórico consistente dentro de uma plataforma multiempresa.</p>
+<h2>Solução</h2>
+<p>Aplicação web de atendimento centralizado com caixa de entrada, gerenciamento de conversas, transferências internas, departamentos e histórico de mensagens.</p>
+<h2>Destaques técnicos</h2>
+<ul>
+<li>Integração com a WhatsApp Business Platform.</li>
+<li>Processamento de eventos por webhooks.</li>
+<li>Interface adaptada para desktop e dispositivos móveis.</li>
+<li>Arquitetura serverless com Cloudflare Workers e D1.</li>
+<li>Controle de acesso e contexto por empresa.</li>
+</ul>
+<h2>Interfaces do sistema</h2>
+<p>As interfaces apresentam a rotina do atendimento centralizado, com exemplos de conversas, filas e usuários.</p>
+<h3>Inbox e atendimento desktop</h3>
+<p>Central de conversas com filtros, indicação de fila, histórico de mensagens, informações do contato e ações de transferência e encerramento.</p>
+<p><img src="../assets/crm-inbox-desktop-demo.png" alt="Central de atendimento CRM com dados de demonstração"></p>
+<h3>Experiência mobile</h3>
+<p>Lista de conversas e visualização do atendimento em tela de celular.</p>
+<p><img src="../assets/crm-inbox-mobile-demo.png" width="310" alt="Inbox do CRM no celular com conversas fictícias"> <img src="../assets/crm-conversa-mobile-demo.png" width="310" alt="Conversa de demonstração do CRM no celular"></p>
+<h2>Visão funcional e arquitetura</h2>
+<p>O CRM utiliza uma arquitetura serverless para centralizar mensagens, triagem e atendimento humano. A aplicação tem interface React e TypeScript, API Hono em Cloudflare Workers e banco Cloudflare D1. O modelo prevê empresas, usuários, departamentos e canais separados.</p>
+<h3>1. Arquitetura da aplicação e comunicação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    CLIENT[&quot;Cliente no WhatsApp&quot;] &lt;--&gt; META[&quot;WhatsApp Business Platform&quot;]
+    META --&gt; EVENT[&quot;Webhook&lt;br/&gt;Recebimento de eventos&quot;]
+    EVENT --&gt; CHECK[&quot;Validação de eventos e canal&quot;]
+    CHECK --&gt; CRM[&quot;API CRM&lt;br/&gt;Hono + Cloudflare Workers&quot;]
+    TEAM[&quot;Operadores e supervisores&quot;] &lt;--&gt; UI[&quot;Interface React + TypeScript&lt;br/&gt;Desktop e mobile&quot;]
+    UI &lt;--&gt; CRM
+    CRM --&gt; AUTH[&quot;Autenticação, sessão e permissões&quot;]
+    AUTH --&gt; TEN[&quot;Contexto da empresa e setores&quot;]
+    TEN --&gt; QUEUE[&quot;Conversas, filas e transferências&quot;]
+    TEN --&gt; BOT[&quot;Triagem configurável&quot;]
+    QUEUE &amp; BOT --&gt; DB[(&quot;Cloudflare D1&lt;br/&gt;Mensagens e histórico&quot;)]
+    CRM --&gt; SEND[&quot;Envio de respostas&quot;]
+    SEND --&gt; META
+    CRM --&gt; LOG[&quot;Eventos de atendimento&quot;]
+    LOG --&gt; DB
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+class CRM,AUTH,TEN,QUEUE,BOT,SEND,CHECK core
+class CLIENT,META,EVENT,TEAM,UI interface
+class DB,LOG storage&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Responsabilidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Interface</td>
+<td>Inbox, histórico, administração de equipes, triagem e atendimento em desktop e celular.</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Regras de negócio, autorização de ações e comunicação com a plataforma de mensagens.</td>
+</tr>
+<tr>
+<td>Integração</td>
+<td>Recepção de webhooks, identificação do canal, envio de mensagens e tratamento de eventos.</td>
+</tr>
+<tr>
+<td>Persistência</td>
+<td>Empresas, usuários, contatos, conversas, mensagens e eventos em D1, com evolução por migrations.</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Sessão autenticada, controle de acesso por empresa e departamento e validações do webhook.</td>
+</tr>
+</tbody></table>
+<h3>2. Jornada do atendimento</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Nova mensagem&quot;] --&gt; B[&quot;Identificação do contato e canal&quot;]
+    B --&gt; C{&quot;Conversa em andamento?&quot;}
+    C --&gt;|Sim| D[&quot;Continuidade do atendimento&quot;]
+    C --&gt;|Não| E[&quot;Triagem inicial&quot;]
+    E --&gt; F[&quot;Menu de opções configurável&quot;]
+    F --&gt; G[&quot;Fila do departamento&quot;]
+    G --&gt; H[&quot;Operador assume a conversa&quot;]
+    D --&gt; I[&quot;Histórico e mensagens&quot;]
+    H --&gt; I
+    I --&gt; J{&quot;Ação de atendimento&quot;}
+    J --&gt;|Responder| K[&quot;Envio da resposta&quot;]
+    K --&gt; I
+    J --&gt;|Transferir| L[&quot;Outro departamento ou fila&quot;]
+    L --&gt; H
+    J --&gt;|Encerrar| M[&quot;Encerramento&quot;]
+    I &amp; L &amp; M -.-&gt; N[&quot;Registro dos eventos&quot;]
+    M --&gt; O[&quot;Histórico preservado&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,D,E,F,G,H,I,K,L,M,O core
+class C,J,N control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>O fluxo acima resume a triagem, continuidade de conversas, atribuição, transferência, resposta e encerramento. As regras dependem da configuração de cada empresa e do estado da conversa.</p>
+<h3>3. Organização multiempresa</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    E[&quot;Empresa&quot;] --&gt; CH[&quot;Canais WhatsApp&quot;]
+    E --&gt; MEMBERS[&quot;Vínculos de usuários&quot;]
+    USERS[&quot;Usuários&quot;] --&gt; MEMBERS
+    E --&gt; DEPT[&quot;Departamentos&quot;]
+    MEMBERS --&gt; AGENT[&quot;Agentes por departamento&quot;]
+    DEPT --&gt; AGENT
+    E --&gt; CONTACT[&quot;Contatos&quot;]
+    CH --&gt; CONV[&quot;Conversas&quot;]
+    CONTACT --&gt; CONV
+    DEPT --&gt; CONV
+    CONV --&gt; MSG[&quot;Mensagens&quot;]
+    CONV --&gt; EV[&quot;Eventos do atendimento&quot;]
+    AGENT -.-&gt; CONV
+
+<pre><code>classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+class E root
+class CH,MEMBERS,USERS,DEPT,AGENT,CONTACT,CONV,MSG,EV data&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>4. Recursos e evolução</h3>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Situação no projeto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atendimento</td>
+<td>Inbox, histórico, filas, atribuição, transferências, encerramento e notas internas.</td>
+</tr>
+<tr>
+<td>Triagem</td>
+<td>Administração de menu e configurações de encaminhamento.</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>Interface responsiva, ajustes para inbox mobile e recursos de PWA.</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Autenticação, escopo de acesso e validações; código inclui tratamento de assinatura do webhook.</td>
+</tr>
+<tr>
+<td>WhatsApp</td>
+<td>Integração oficial com recepção de eventos e envio de mensagens, em validação operacional.</td>
+</tr>
+<tr>
+<td>Expansão</td>
+<td>Integração futura com outros sistemas empresariais, sem pressupor compartilhamento de sessão ou banco.</td>
+</tr>
+</tbody></table>
+<p>Os diagramas apresentam os principais fluxos de atendimento, integrações e estruturas de dados.</p>
+<h2>Situação</h2>
+<p>Desenvolvimento e validação operacional dos fluxos de atendimento e integração.</p>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

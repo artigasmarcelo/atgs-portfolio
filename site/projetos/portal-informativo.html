@@ -1,0 +1,89 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Portal informativo comunitário | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>Portal informativo comunitário</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Portais web · Experiência mobile · Organização de informações</p>
+<h2>Desafio</h2>
+<p>Facilitar a consulta e o compartilhamento de informações úteis em uma comunidade, com boa experiência em dispositivos móveis.</p>
+<h2>Solução</h2>
+<p>Portal web responsivo com diretório de serviços, pesquisa, organização de informações e recursos de compartilhamento.</p>
+<h2>Destaques técnicos</h2>
+<ul>
+<li>Interface responsiva com navegação simplificada.</li>
+<li>Busca e ordenação de registros.</li>
+<li>Apresentação resumida para celular e visualização de detalhes.</li>
+<li>Compartilhamento de informações com links.</li>
+<li>Hospedagem em Cloudflare Pages.</li>
+</ul>
+<h2>Interfaces do sistema</h2>
+<p>As interfaces apresentam os recursos de consulta, organização e compartilhamento de informações, com registros de exemplo.</p>
+<h3>Diretório de serviços desktop</h3>
+<p>Consulta em tabela com busca, filtros por tipo, ordenação e identificação de indicações externas.</p>
+<p><img src="../assets/portal-servicos-desktop-demo.png" alt="Diretório de serviços do portal comunitário anonimizado"></p>
+<h3>Versão mobile</h3>
+<p>Listagem resumida e detalhes de um serviço com opções de compartilhamento.</p>
+<p><img src="../assets/portal-servicos-mobile-demo.png" width="310" alt="Portal de serviços no celular com registros fictícios"> <img src="../assets/portal-detalhes-mobile-demo.png" width="310" alt="Detalhes de serviço fictício no celular"></p>
+<h2>Visão funcional e arquitetura</h2>
+<p>Portal responsivo com frontend HTML, CSS e JavaScript, hospedagem Cloudflare Pages, API em Pages Functions e dados compartilhados em D1. A consulta pública e a administração autenticada possuem responsabilidades diferentes.</p>
+<h3>1. Arquitetura do portal</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    V[&quot;Visitante&lt;br/&gt;Celular ou computador&quot;] --&gt; WEB[&quot;Portal responsivo&quot;]
+    ADM[&quot;Administrador&quot;] --&gt; LOGIN[&quot;Área autenticada&quot;]
+    WEB --&gt; QUERY[&quot;Pesquisa, listagem e detalhes&quot;]
+    LOGIN --&gt; MAN[&quot;Cadastro e manutenção de serviços e publicações&quot;]
+    QUERY &amp; MAN --&gt; API[&quot;Cloudflare Pages Functions&quot;]
+    API --&gt; DB[(&quot;Cloudflare D1&lt;br/&gt;Serviços e publicações&quot;)]
+    QUERY --&gt; SH[&quot;Compartilhamento de informações&quot;]
+    LOGIN --&gt; SESSION[&quot;Controle de sessão&quot;]
+    SESSION --&gt; DB
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+class WEB,QUERY,MAN,SH,API core
+class DB,SESSION storage&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>2. Jornada de consulta e publicação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Acesso ao portal&quot;] --&gt; B[&quot;Diretório de serviços&quot;]
+    A --&gt; C[&quot;Outras informações&quot;]
+    B --&gt; D[&quot;Busca e ordenação&quot;]
+    D --&gt; E[&quot;Registro resumido&quot;]
+    E --&gt; F[&quot;Detalhes e referência&lt;br/&gt;Morador ou indicação&quot;]
+    F --&gt; G[&quot;Compartilhamento do registro&quot;]
+    C --&gt; H[&quot;Consulta às publicações&quot;]
+    I[&quot;Administração&quot;] --&gt; J[&quot;Cadastro e atualização&quot;]
+    J --&gt; B &amp; C
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+class A,B,C,D,E,F,G,H,I,J core&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Recursos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Consulta</td>
+<td>Busca, ordenação, visualização resumida no celular e detalhes.</td>
+</tr>
+<tr>
+<td>Conteúdo</td>
+<td>Diretório de serviços e publicações informativas.</td>
+</tr>
+<tr>
+<td>Administração</td>
+<td>Cadastro e atualização de registros com acesso autenticado.</td>
+</tr>
+<tr>
+<td>Infraestrutura</td>
+<td>Cloudflare Pages, Pages Functions e D1, sem dependência de build do frontend.</td>
+</tr>
+<tr>
+<td>Privacidade</td>
+<td>Demonstração pública do projeto sem nomes, contatos ou identificação da comunidade.</td>
+</tr>
+</tbody></table>
+<p>A arquitetura é uma visão funcional e não inclui registros pessoais do portal original.</p>
+<h2>Confidencialidade</h2>
+<p>A identidade da comunidade e as informações pessoais dos participantes foram omitidas.</p>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

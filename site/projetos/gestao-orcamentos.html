@@ -1,0 +1,95 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ATGS | Sistema de gestão de orçamentos | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>ATGS | Sistema de gestão de orçamentos</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Serviços técnicos · Gestão comercial · Automação</p>
+<h2>Desafio</h2>
+<p>Substituir a criação manual de orçamentos por um fluxo centralizado, com padronização de informações e acompanhamento das propostas.</p>
+<h2>Solução</h2>
+<p>Aplicação responsiva para cadastro de clientes e equipamentos, criação de propostas com serviços e peças, registro de diagnósticos e controle de situações comerciais.</p>
+<h2>Destaques técnicos</h2>
+<ul>
+<li>Cadastro centralizado de clientes e equipamentos.</li>
+<li>Composição de itens, valores e observações.</li>
+<li>Exportação de propostas em PDF.</li>
+<li>Acompanhamento de orçamentos aprovados, recusados e em análise.</li>
+<li>Interface responsiva para uso no computador e celular.</li>
+</ul>
+<h2>Interfaces do sistema</h2>
+<p>As interfaces apresentam o fluxo de elaboração e acompanhamento de orçamentos, com dados de exemplo.</p>
+<h3>Dashboard comercial</h3>
+<p>Indicadores mensais, distribuição das situações dos orçamentos e valores por categoria.</p>
+<p><img src="../assets/orcamentos-dashboard-demo.png" alt="Dashboard comercial ATGS com dados fictícios"></p>
+<h3>Elaboração de orçamento</h3>
+<p>Cadastro dos dados do cliente, equipamento, modelo, número de série e acessórios.</p>
+<p><img src="../assets/orcamentos-editor-demo.png" alt="Editor de orçamento ATGS com dados fictícios"></p>
+<h3>Diagnóstico, peças e serviços</h3>
+<p>Composição do orçamento com avaliação técnica, itens, quantidades, valores e total, incluindo a ação de impressão ou PDF disponível na interface.</p>
+<p><img src="../assets/orcamentos-itens-demo.png" alt="Composição de itens e diagnóstico do orçamento de demonstração"></p>
+<h2>Visão funcional e arquitetura</h2>
+<p>Sistema independente para organizar o atendimento técnico e a elaboração de propostas. A aplicação utiliza frontend web responsivo, Cloudflare Pages Functions, D1 e geração de documento pelo navegador.</p>
+<h3>1. Arquitetura da aplicação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    U[&quot;Operador ATGS&quot;] --&gt; UI[&quot;Interface web responsiva&lt;br/&gt;HTML, CSS e JavaScript&quot;]
+    UI --&gt; API[&quot;Cloudflare Pages Functions&quot;]
+    API --&gt; AUTH[&quot;Autenticação e sessão&quot;]
+    AUTH --&gt; CLIENT[&quot;Clientes e referências&quot;]
+    AUTH --&gt; EQUIP[&quot;Equipamentos e acessórios&quot;]
+    AUTH --&gt; CAT[&quot;Catálogo de peças e serviços&quot;]
+    AUTH --&gt; ORC[&quot;Orçamentos, itens e situações&quot;]
+    CLIENT &amp; EQUIP &amp; CAT &amp; ORC --&gt; DB[(&quot;Cloudflare D1&quot;)]
+    ORC --&gt; PDF[&quot;Visualização e impressão em PDF&quot;]
+    ORC --&gt; REPORT[&quot;Acompanhamento e relatórios&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+class AUTH,CLIENT,EQUIP,CAT,ORC,REPORT core
+class DB storage&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>2. Fluxo comercial e organização dos dados</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Cadastro do cliente&quot;] --&gt; B[&quot;Equipamento e itens recebidos&quot;]
+    B --&gt; C[&quot;Sintomas, diagnóstico e observações&quot;]
+    C --&gt; D[&quot;Itens de peças e serviços&quot;]
+    CAT[&quot;Catálogo de referência&quot;] --&gt; D
+    D --&gt; E[&quot;Composição de valores e orçamento&quot;]
+    E --&gt; F[&quot;Documento PDF pelo navegador&quot;]
+    E --&gt; G[&quot;Acompanhamento da situação&quot;]
+    G --&gt; H[&quot;Em análise&quot;]
+    G --&gt; I[&quot;Aprovado&quot;]
+    G --&gt; J[&quot;Recusado&quot;]
+    H &amp; I &amp; J --&gt; K[&quot;Histórico de situação e acompanhamento&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,C,D,E,F,G,CAT core
+class H,I,J,K control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Recursos</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cadastros</td>
+<td>Clientes, referência de indicação, equipamentos e acessórios.</td>
+</tr>
+<tr>
+<td>Propostas</td>
+<td>Diagnóstico, itens, valores, observações e composição do orçamento.</td>
+</tr>
+<tr>
+<td>Persistência</td>
+<td>Valores em centavos, histórico de situações e evolução do esquema por migrations.</td>
+</tr>
+<tr>
+<td>Saída</td>
+<td>Documento para impressão ou PDF pelo navegador e compartilhamento.</td>
+</tr>
+<tr>
+<td>Controle</td>
+<td>Sessões de acesso, acompanhamento comercial e consultas.</td>
+</tr>
+</tbody></table>
+<p>Visão baseada na estrutura do projeto, sem divulgar cadastros nem propostas reais.</p>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

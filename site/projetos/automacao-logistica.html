@@ -1,0 +1,630 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Consultoria | WMS, WCS e automação intralogística | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>Consultoria | WMS, WCS e automação intralogística</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Logística · Integração de sistemas · Consultoria técnica</p>
+<h2>Objetivo</h2>
+<p>Apoiar empresas no planejamento técnico e na preparação de integrações entre sistemas de gestão de armazéns, sistemas de controle e equipamentos de automação logística.</p>
+<h2>Escopo de atuação</h2>
+<ul>
+<li>Análise da documentação de APIs e interfaces existentes.</li>
+<li>Mapeamento das informações e eventos necessários à automação.</li>
+<li>Definição de fluxos e contratos de comunicação entre WMS, WCS e sistemas relacionados.</li>
+<li>Orientação técnica e recomendações de arquitetura.</li>
+<li>Preparação de integrações com sorters e outras soluções de intralogística.</li>
+<li>Planejamento de validação e tratamento de exceções.</li>
+</ul>
+<h2>Interfaces e painéis de referência</h2>
+<p>Os painéis de referência apresentam a gestão de armazém, a supervisão da automação e o acompanhamento de integrações, utilizando indicadores e eventos de exemplo.</p>
+<h3>WMS | Gestão e operação do armazém</h3>
+<p>Exemplo de painel com indicadores de pedidos e volumes, ocupação de estoque, produtividade por hora e acompanhamento de ondas de separação até a expedição.</p>
+<p><img src="../assets/logistica-wms-conceito.png" alt="Painel de referência WMS com indicadores de estoque, produtividade e ondas de separação"></p>
+<h3>WCS | Supervisão do sorter</h3>
+<p>Exemplo de supervisão com representação esquemática de esteira, leitura, volumes, chutes, ocupação de destinos e exceções operacionais. O desenho é uma referência funcional, adaptável ao layout e às características da operação.</p>
+<p><img src="../assets/logistica-wcs-conceito.png" alt="Painel de referência WCS com mapa de esteira, sorter, chutes e status de volumes"></p>
+<h3>Monitor de integração WMS e WCS</h3>
+<p>Exemplo visual de acompanhamento de eventos entre sistemas, correlação de mensagens, confirmações, tratamento de exceções e estrutura ilustrativa de um contrato de dados. A estrutura dos eventos é definida conforme os contratos e requisitos do fornecedor.</p>
+<p><img src="../assets/logistica-events-conceito.png" alt="Monitor de integrações de referência com rastreamento de eventos e exemplo de mensagem"></p>
+<h2>Arquitetura de integração</h2>
+<p>O foco da consultoria é preparar as interfaces do WMS para a automação, definir responsabilidades, documentar contratos e estabelecer critérios de integração e validação. A referência de cada desenho é o processo logístico: o WMS informa e acompanha a demanda operacional; o WCS coordena a automação conforme o equipamento e as interfaces disponíveis.</p>
+<h3>1. Arquitetura integrada: ERP, WMS, WCS e automação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    ERP[&quot;ERP / OMS&lt;br/&gt;Pedidos, cadastros e informações comerciais&quot;] &lt;--&gt; WMS
+    subgraph G[&quot;WMS | Gestão logística&quot;]
+        WMS[&quot;Orquestração do armazém&quot;]
+        IN[&quot;Recebimento e armazenagem&quot;]
+        EST[&quot;Estoque, endereços e reservas&quot;]
+        OUT[&quot;Ondas, picking, packing e expedição&quot;]
+        WMS --&gt; IN &amp; EST &amp; OUT
+    end
+
+<pre><code>OUT --&amp;gt;|Tarefas, volumes e destinos| INT
+INT --&amp;gt;|Confirmações e exceções| WMS
+subgraph I[&amp;quot;Integração de sistemas&amp;quot;]
+    INT[&amp;quot;Serviço de integração / API&amp;quot;]
+    MAP[&amp;quot;Validação e mapeamento de dados&amp;quot;]
+    PERSIST[&amp;quot;Persistência de eventos e correlação&amp;quot;]
+    MON[&amp;quot;Monitoramento e reconciliação&amp;quot;]
+    INT --&amp;gt; MAP &amp;amp; PERSIST &amp;amp; MON
+end
+INT &amp;lt;--&amp;gt;|Solicitações e eventos| WCS
+subgraph C[&amp;quot;WCS | Coordenação da automação&amp;quot;]
+    WCS[&amp;quot;Gerenciamento de tarefas e estados&amp;quot;]
+    ROUTE[&amp;quot;Regras de destino e capacidade&amp;quot;]
+    EQ[&amp;quot;Interface de comunicação com equipamentos&amp;quot;]
+    WCS --&amp;gt; ROUTE --&amp;gt; EQ
+end
+EQ &amp;lt;--&amp;gt; PLC[&amp;quot;Controle industrial&amp;lt;br/&amp;gt;Conforme fornecedor e projeto&amp;quot;]
+PLC &amp;lt;--&amp;gt; S[&amp;quot;Sorter, leitores e transportadores&amp;quot;]
+WCS -.-&amp;gt; MON
+
+classDef business fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef equipment fill:#fef3c7,stroke:#d97706,color:#78350f
+class ERP,WMS,IN,EST,OUT business
+class INT,MAP,PERSIST,MON,WCS,ROUTE,EQ integration
+class PLC,S equipment&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Responsabilidade de referência</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ERP / OMS</td>
+<td>Origem de pedidos, cadastros e informações comerciais, conforme escopo.</td>
+</tr>
+<tr>
+<td>WMS</td>
+<td>Planejamento e execução logística, posição e reserva de estoque, ondas, tarefas e confirmação de resultados.</td>
+</tr>
+<tr>
+<td>Integração</td>
+<td>Validação, tradução dos contratos, autenticação, correlação de mensagens, persistência de eventos e reconciliação.</td>
+</tr>
+<tr>
+<td>WCS</td>
+<td>Coordenação de tarefas automatizadas, estados da operação, regras de destino e retorno de eventos.</td>
+</tr>
+<tr>
+<td>Controle industrial</td>
+<td>Controle físico, intertravamentos e funções de segurança conforme projeto e fornecedor. A integração administrativa não substitui as proteções do equipamento.</td>
+</tr>
+<tr>
+<td>Equipamentos</td>
+<td>Leitura, movimentação, classificação e sinalização de volumes.</td>
+</tr>
+</tbody></table>
+<p>A camada de integração pode ser independente, embutida no WMS ou distribuída entre os sistemas. A origem da decisão de roteamento deve ser acordada; pode estar no WMS, WCS ou em outro serviço responsável.</p>
+<h2>WMS | Fluxos operacionais detalhados</h2>
+<h3>2. Recebimento, conferência e armazenagem</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Pedido de compra / aviso de recebimento&quot;] --&gt; B[&quot;Agendamento e chegada à doca&quot;]
+    B --&gt; C[&quot;Identificação de volumes e produtos&quot;]
+    C --&gt; D[&quot;Conferência física&lt;br/&gt;Quantidade, lote, série, validade ou condição&quot;]
+    D --&gt; E{&quot;Conferência conforme?&quot;}
+    E --&gt;|Não| F[&quot;Registrar divergência e segregar&lt;br/&gt;conforme procedimento&quot;]
+    F --&gt; G{&quot;Regularização aprovada?&quot;}
+    G --&gt;|Não| H[&quot;Tratamento de devolução ou bloqueio&quot;]
+    G --&gt;|Sim| I[&quot;Confirmar entrada conforme autorização&quot;]
+    E --&gt;|Sim| I
+    I --&gt; J[&quot;Definir endereço de armazenagem&quot;]
+    J --&gt; K{&quot;Endereço disponível e compatível?&quot;}
+    K --&gt;|Não| L[&quot;Replanejar endereço ou aguardar vaga&quot;]
+    L --&gt; J
+    K --&gt;|Sim| M[&quot;Gerar tarefa de putaway&quot;]
+    M --&gt; N[&quot;Movimentar e confirmar no endereço&quot;]
+    N --&gt; O[&quot;Atualizar saldo, localização e disponibilidade&quot;]
+    O --&gt; P[&quot;Disponibilizar estoque conforme regras&quot;]
+    I &amp; N &amp; H -.-&gt; AUD[&quot;Histórico e rastreabilidade&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,C,D,I,J,M,N,O,P normal
+class E,G,K decision
+class F,H,L,AUD exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>O fluxo considera entrada física, validação documental, regras de compatibilidade de endereço e liberação de estoque. Produtos com controle de lote, validade, temperatura, número de série ou qualidade podem exigir etapas adicionais.</p>
+<h3>3. Estoque, reposição e inventário</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Estoque disponível por endereço&quot;] --&gt; B[&quot;Monitorar saldo e demanda de picking&quot;]
+    B --&gt; C{&quot;Área de picking exige reposição?&quot;}
+    C --&gt;|Sim| D[&quot;Selecionar estoque de reserva&lt;br/&gt;Critério definido pelo negócio&quot;]
+    D --&gt; E[&quot;Gerar tarefa de reposição&quot;]
+    E --&gt; F[&quot;Confirmar origem e destino&quot;]
+    F --&gt; G[&quot;Atualizar saldos e disponibilidade&quot;]
+    C --&gt;|Não| H[&quot;Manter acompanhamento&quot;]
+    G &amp; H --&gt; I[&quot;Contagem cíclica ou inventário&quot;]
+    I --&gt; J[&quot;Comparar quantidade física e sistêmica&quot;]
+    J --&gt; K{&quot;Existe divergência?&quot;}
+    K --&gt;|Não| L[&quot;Concluir contagem&quot;]
+    K --&gt;|Sim| M[&quot;Recontagem e análise da causa&quot;]
+    M --&gt; N{&quot;Ajuste autorizado?&quot;}
+    N --&gt;|Sim| O[&quot;Registrar ajuste e motivo&quot;]
+    N --&gt;|Não| P[&quot;Manter divergência em análise&quot;]
+    O &amp; L --&gt; Q[&quot;Saldo reconciliado&quot;]
+    P --&gt; M
+    F &amp; O -.-&gt; R[&quot;Trilha de movimentações&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,D,E,F,G,H,I,J,L,Q normal
+class C,K,N decision
+class M,O,P,R exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>O desenho separa a reposição operacional da correção de inventário. A alteração de saldo deve respeitar as permissões, os motivos definidos e o histórico de movimentações.</p>
+<h3>4. Pedido, ondas, picking, packing e expedição</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Pedido de saída recebido do ERP / OMS&quot;] --&gt; B[&quot;Validar cadastro, itens, quantidades e prioridade&quot;]
+    B --&gt; C{&quot;Estoque disponível?&quot;}
+    C --&gt;|Não| D[&quot;Tratar ruptura, pendência ou atendimento parcial&quot;]
+    D --&gt; E[&quot;Reavaliar após resolução&quot;]
+    E --&gt; B
+    C --&gt;|Sim| F[&quot;Reservar estoque&quot;]
+    F --&gt; G[&quot;Planejar onda e gerar tarefas&quot;]
+    G --&gt; H[&quot;Executar picking por endereço&quot;]
+    H --&gt; I{&quot;Itens separados conferem?&quot;}
+    I --&gt;|Não| J[&quot;Registrar falta ou divergência&quot;]
+    J --&gt; K[&quot;Replanejar tarefa ou tratar pedido&quot;]
+    K --&gt; H
+    I --&gt;|Sim| L[&quot;Conferência e packing&quot;]
+    L --&gt; M[&quot;Identificar volume e vínculo com pedido / onda&quot;]
+    M --&gt; N{&quot;Automação prevista para o volume?&quot;}
+    N --&gt;|Sim| O[&quot;Publicar tarefa e destino ao WCS&quot;]
+    O --&gt; P[&quot;Aguardar confirmação da classificação&quot;]
+    P --&gt; Q{&quot;Classificação confirmada?&quot;}
+    Q --&gt;|Não| R[&quot;Tratar exceção e reconciliar&quot;]
+    R --&gt; P
+    Q --&gt;|Sim| S[&quot;Consolidar volume por rota ou doca&quot;]
+    N --&gt;|Não| S
+    S --&gt; T[&quot;Conferir carga e documentos&quot;]
+    T --&gt; U[&quot;Confirmar expedição&quot;]
+    U --&gt; V[&quot;Atualizar saldo e pedido no WMS&quot;]
+    V --&gt; W[&quot;Retorno ao ERP / OMS&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,F,G,H,L,M,S,T,U,V,W normal
+class C,I,N,O,P,Q integration
+class D,E,J,K,R exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>Os marcos de reserva, separação, classificação e expedição são distintos. O contato com o sorter não comprova a saída física do pedido. A baixa de estoque e as confirmações ao ERP devem seguir a política de negócio definida para cada etapa.</p>
+<h2>WCS | Supervisão da automação e sorter</h2>
+<h3>5. Ciclo de classificação de um volume</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Tarefa, volume e destino recebidos&quot;] --&gt; B[&quot;Validar dados e registrar tarefa&quot;]
+    B --&gt; C{&quot;Tarefa aceita?&quot;}
+    C --&gt;|Não| D[&quot;Retornar rejeição com motivo&quot;]
+    C --&gt;|Sim| E[&quot;Confirmar recebimento ao WMS&quot;]
+    E --&gt; F[&quot;Aguardar evento de entrada e leitura&quot;]
+    F --&gt; G{&quot;Identificação válida?&quot;}
+    G --&gt;|Não| X[&quot;Registrar exceção de identificação&quot;]
+    G --&gt;|Sim| H[&quot;Associar leitura à tarefa vigente&quot;]
+    H --&gt; I{&quot;Destino conhecido e disponível?&quot;}
+    I --&gt;|Não| Y[&quot;Registrar exceção de destino&quot;]
+    I --&gt;|Sim| J[&quot;Encaminhar instrução lógica de destino&lt;br/&gt;pela interface do fornecedor&quot;]
+    J --&gt; K[&quot;Aguardar resultado físico de classificação&quot;]
+    K --&gt; L{&quot;Resultado confirmado?&quot;}
+    L --&gt;|Sim| M[&quot;Registrar classificação concluída&quot;]
+    L --&gt;|Não| Z[&quot;Registrar divergência ou ausência de retorno&quot;]
+    M --&gt; N[&quot;Publicar evento com volume, destino e estado&quot;]
+    N --&gt; O[&quot;WMS confirma recebimento do resultado&quot;]
+    X &amp; Y &amp; Z --&gt; EX[&quot;Fluxo de exceção e conferência&quot;]
+    EX --&gt; RET[&quot;Publicar estado e motivo ao WMS&quot;]
+    B &amp; F &amp; M &amp; EX -.-&gt; LOG[&quot;Histórico de eventos e correlação&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,E,F,H,J,K,M,N,O normal
+class C,G,I,L integration
+class D,X,Y,Z,EX,RET,LOG exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>O recebimento de uma tarefa é um marco de integração; a leitura, o direcionamento e a confirmação física são marcos operacionais independentes. A implementação real depende das interfaces e das condições de segurança da linha.</p>
+<h3>6. Exceções operacionais, disponibilidade de destinos e retomada</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Evento de exceção identificado&quot;] --&gt; B{&quot;Origem da exceção&quot;}
+    B --&gt;|Identificação| C[&quot;Sem leitura / código não reconhecido&quot;]
+    B --&gt;|Destino| D[&quot;Destino indisponível ou divergente&quot;]
+    B --&gt;|Comunicação| E[&quot;Timeout ou ausência de confirmação&quot;]
+    B --&gt;|Equipamento| F[&quot;Indisponibilidade sinalizada pelo controle industrial&quot;]
+    C &amp; D &amp; E &amp; F --&gt; G[&quot;Preservar tarefa e registrar motivo, evento e correlação&quot;]
+    G --&gt; H[&quot;Informar WMS / monitoramento&quot;]
+    H --&gt; I{&quot;Estado físico confirmado?&quot;}
+    I --&gt;|Não| J[&quot;Solicitar conferência e conciliar situação&quot;]
+    I --&gt;|Sim| K[&quot;Comparar resultado com a tarefa original&quot;]
+    J --&gt; K
+    K --&gt; L{&quot;Ação definida e autorizada?&quot;}
+    L --&gt;|Não| M[&quot;Manter pendência e escalar operação&quot;]
+    M --&gt; J
+    L --&gt;|Sim| N{&quot;Tratamento aplicável&quot;}
+    N --&gt;|Reprocessar mensagem| O[&quot;Reenviar evento sem duplicar a execução&quot;]
+    N --&gt;|Nova tarefa| P[&quot;Gerar nova instrução vinculada à anterior&quot;]
+    N --&gt;|Encerrar exceção| Q[&quot;Registrar resultado da conferência&quot;]
+    O &amp; P &amp; Q --&gt; R[&quot;Reconciliar WMS, WCS e retorno físico&quot;]
+    R --&gt; S[&quot;Encerrar pendência e preservar histórico&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class G,H,J,K,O,P,Q,R,S normal
+class B,I,L,N decision
+class A,C,D,E,F,M exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>Reprocessar uma mensagem não significa executar fisicamente o volume outra vez. Antes de criar nova tarefa, é necessário conciliar a situação real e a autorização operacional. Regras de recirculação ou desvio para conferência somente se aplicam quando previstas pelo fornecedor, pelo projeto e pela operação segura.</p>
+<h2>Integração WMS e WCS | APIs, contratos e eventos</h2>
+<p>Os exemplos de API a seguir compõem um contrato de referência para o planejamento da integração. Protocolos, endpoints, esquemas, autenticação e semântica HTTP são definidos e validados com os responsáveis pelos sistemas e fornecedores.</p>
+<h3>7. Sequência ponta a ponta</h3>
+<div class="diagram"><pre class="mermaid">sequenceDiagram
+    participant W as WMS
+    participant I as Serviço de integração
+    participant C as WCS
+    participant P as Controle industrial
+    W-&gt;&gt;I: Solicitação de classificação com ID e destino
+    I-&gt;&gt;I: Autenticar, validar e registrar solicitação
+    I--&gt;&gt;W: Recebimento persistido ou rejeição
+    I-&gt;&gt;C: Encaminhar tarefa correlacionada
+    C--&gt;&gt;I: Tarefa aceita ou rejeitada
+    I--&gt;&gt;W: Evento de aceite ou rejeição
+    alt Tarefa aceita
+        P-&gt;&gt;C: Evento de leitura do volume
+        C-&gt;&gt;C: Identificar tarefa e validar disponibilidade
+        alt Volume identificado e destino disponível
+            C-&gt;&gt;P: Encaminhar destino pela interface definida
+            P--&gt;&gt;C: Resultado físico da classificação
+            C-&gt;&gt;I: Publicar evento de resultado
+            I-&gt;&gt;I: Deduplicar e persistir evento
+            I--&gt;&gt;C: Confirmação de recebimento do evento
+            I-&gt;&gt;W: Entregar resultado correlacionado
+            W-&gt;&gt;W: Atualizar estado logístico
+            W--&gt;&gt;I: Confirmação de aplicação
+        else Identificação ou destino em exceção
+            C-&gt;&gt;I: Evento de exceção com motivo
+            I-&gt;&gt;W: Informar pendência e referência
+            W--&gt;&gt;I: Confirmação de recebimento
+        end
+    else Tarefa rejeitada
+        W-&gt;&gt;W: Analisar motivo e corrigir demanda
+    end</pre></div>
+
+
+<p>Há três confirmações distintas: recebimento persistido pela integração, aceite operacional da tarefa pelo WCS e resultado físico da classificação. O WMS não deve confundir essas confirmações.</p>
+<h3>8. Exemplo de catálogo de endpoints REST</h3>
+<table>
+<thead>
+<tr>
+<th>Método e rota ilustrativa</th>
+<th>Direção</th>
+<th>Finalidade</th>
+<th>Resposta esperada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>POST /api/v1/sortation/tasks</code></td>
+<td>WMS para integração/WCS</td>
+<td>Criar solicitação correlacionada de classificação</td>
+<td>202 se recebida para processamento</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/sortation/tasks/{taskId}</code></td>
+<td>WMS/integrador consulta</td>
+<td>Consultar estado conhecido e última atualização</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/sortation/destinations</code></td>
+<td>WMS/integrador consulta</td>
+<td>Consultar destinos e disponibilidade informada</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>POST /api/v1/events</code></td>
+<td>WCS para receptor de eventos</td>
+<td>Notificar leitura, aceite, resultado ou exceção</td>
+<td>200 ou 202 conforme contrato</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/events?correlationId=...</code></td>
+<td>Suporte/integrador consulta</td>
+<td>Consultar eventos correlacionados para diagnóstico</td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/v1/health</code></td>
+<td>Monitoramento autorizado</td>
+<td>Consultar disponibilidade da API</td>
+<td>200 ou 503</td>
+</tr>
+</tbody></table>
+<p>As rotas acima são alternativas de referência. Dependendo do fornecedor, a integração pode usar APIs REST, webhooks, filas, mensageria ou mecanismos específicos de automação.</p>
+<h3>9. Exemplos de payload JSON</h3>
+<h4>Solicitação de classificação</h4>
+<pre><code class="language-http">POST /api/v1/sortation/tasks
+Content-Type: application/json
+Authorization: Bearer &lt;token&gt;
+Idempotency-Key: DEMO-0008462-CREATE
+X-Correlation-Id: DEMO-0008462
+</code></pre>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;correlationId&quot;: &quot;DEMO-0008462&quot;,
+  &quot;taskId&quot;: &quot;TASK-010024&quot;,
+  &quot;warehouseId&quot;: &quot;CD-DEMO-01&quot;,
+  &quot;orderId&quot;: &quot;PED-DEMO-0127&quot;,
+  &quot;waveId&quot;: &quot;OND-0127&quot;,
+  &quot;volumeId&quot;: &quot;VOL-008462&quot;,
+  &quot;barcode&quot;: &quot;DEMO-008462&quot;,
+  &quot;destination&quot;: &quot;CH-01&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-28T17:32:38.020Z&quot;
+}
+</code></pre>
+<h4>Aceite de recebimento da integração</h4>
+<p>Exemplo de resposta assíncrona HTTP 202. O estado <code>RECEIVED</code> representa somente o recebimento da solicitação, não a conclusão da classificação.</p>
+<pre><code class="language-json">{
+  &quot;taskId&quot;: &quot;TASK-010024&quot;,
+  &quot;correlationId&quot;: &quot;DEMO-0008462&quot;,
+  &quot;status&quot;: &quot;RECEIVED&quot;,
+  &quot;receivedAt&quot;: &quot;2026-12-28T17:32:38.065Z&quot;
+}
+</code></pre>
+<h4>Evento de classificação concluída</h4>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;eventId&quot;: &quot;EVT-DEMO-001&quot;,
+  &quot;correlationId&quot;: &quot;DEMO-0008462&quot;,
+  &quot;taskId&quot;: &quot;TASK-010024&quot;,
+  &quot;eventType&quot;: &quot;volume.classificado&quot;,
+  &quot;source&quot;: &quot;WCS&quot;,
+  &quot;volumeId&quot;: &quot;VOL-008462&quot;,
+  &quot;requestedDestination&quot;: &quot;CH-01&quot;,
+  &quot;actualDestination&quot;: &quot;CH-01&quot;,
+  &quot;result&quot;: &quot;confirmado&quot;,
+  &quot;occurredAt&quot;: &quot;2026-12-28T17:32:40.226Z&quot;
+}
+</code></pre>
+<h4>Evento de exceção</h4>
+<pre><code class="language-json">{
+  &quot;schemaVersion&quot;: 1,
+  &quot;eventId&quot;: &quot;EVT-DEMO-002&quot;,
+  &quot;correlationId&quot;: &quot;DEMO-0008464&quot;,
+  &quot;taskId&quot;: &quot;TASK-010026&quot;,
+  &quot;eventType&quot;: &quot;volume.excecao&quot;,
+  &quot;source&quot;: &quot;WCS&quot;,
+  &quot;volumeId&quot;: &quot;VOL-008464&quot;,
+  &quot;result&quot;: &quot;pendente&quot;,
+  &quot;reasonCode&quot;: &quot;NO_READ&quot;,
+  &quot;occurredAt&quot;: &quot;2026-12-28T17:32:43.000Z&quot;
+}
+</code></pre>
+<p>Neste exemplo, o ID do volume na exceção é uma referência lógica previamente conhecida; quando a leitura não puder ser associada a um volume, esse campo deverá ser omitido ou tratado conforme contrato, usando a referência do evento de leitura.</p>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>Finalidade</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>taskId</code></td>
+<td>Identidade estável da tarefa no fluxo.</td>
+</tr>
+<tr>
+<td><code>volumeId</code></td>
+<td>Identificação do volume, quando conhecida.</td>
+</tr>
+<tr>
+<td><code>correlationId</code></td>
+<td>Rastrear o mesmo fluxo entre componentes e eventos.</td>
+</tr>
+<tr>
+<td><code>eventId</code></td>
+<td>Identidade única do evento para deduplicação.</td>
+</tr>
+<tr>
+<td><code>schemaVersion</code></td>
+<td>Versão do contrato de mensagem.</td>
+</tr>
+<tr>
+<td><code>requestedDestination</code> / <code>actualDestination</code></td>
+<td>Distinguir destino solicitado de destino efetivamente confirmado.</td>
+</tr>
+<tr>
+<td><code>occurredAt</code></td>
+<td>Data e hora do evento em UTC, distinta do horário de recebimento.</td>
+</tr>
+<tr>
+<td><code>reasonCode</code></td>
+<td>Motivo acordado para tratamento de exceção.</td>
+</tr>
+</tbody></table>
+<h3>10. Estados da tarefa e transições</h3>
+<div class="diagram"><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Recebida
+    Recebida --&gt; Rejeitada: dados invalidos
+    Recebida --&gt; Aceita: tarefa registrada no WCS
+    Aceita --&gt; AguardandoLeitura
+    AguardandoLeitura --&gt; Identificada: leitura associada
+    AguardandoLeitura --&gt; Excecao: leitura inconsistente
+    Identificada --&gt; Direcionada: destino validado
+    Identificada --&gt; Excecao: destino indisponivel
+    Direcionada --&gt; Classificada: resultado confirmado
+    Direcionada --&gt; Excecao: retorno divergente
+    Classificada --&gt; ConfirmadaWMS: resultado aplicado
+    Excecao --&gt; EmConferencia: reconciliar
+    EmConferencia --&gt; Identificada: retomada autorizada da mesma tarefa
+    EmConferencia --&gt; EncerradaComExcecao: tratamento concluido
+    Rejeitada --&gt; [*]
+    ConfirmadaWMS --&gt; [*]
+    EncerradaComExcecao --&gt; [*]</pre></div>
+
+
+<p>O modelo é ilustrativo. As transições reais, inclusive cancelamentos, correções, reabertura e eventual criação de uma nova tarefa, dependem do contrato. Um estado final não deve ser sobrescrito por um evento atrasado sem regra explícita de reconciliação.</p>
+<h3>11. Retornos, idempotência e tolerância a falhas</h3>
+<table>
+<thead>
+<tr>
+<th>HTTP</th>
+<th>Interpretação de referência</th>
+<th>Tratamento esperado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>200</td>
+<td>Operação de consulta ou confirmação processada.</td>
+<td>Registrar o estado retornado.</td>
+</tr>
+<tr>
+<td>202</td>
+<td>Recebido para processamento assíncrono.</td>
+<td>Aguardar evento ou consultar estado.</td>
+</tr>
+<tr>
+<td>400 / 422</td>
+<td>Requisição inválida ou regra de validação não atendida.</td>
+<td>Corrigir dados antes de nova tentativa.</td>
+</tr>
+<tr>
+<td>401 / 403</td>
+<td>Identidade inválida ou permissão insuficiente.</td>
+<td>Corrigir autenticação ou autorização.</td>
+</tr>
+<tr>
+<td>409</td>
+<td>Conflito de estado ou tentativa incompatível com a chave de idempotência.</td>
+<td>Consultar tarefa e resolver divergência.</td>
+</tr>
+<tr>
+<td>429</td>
+<td>Limite de requisições excedido.</td>
+<td>Respeitar intervalo informado e política de tentativa.</td>
+</tr>
+<tr>
+<td>500 / 503</td>
+<td>Falha transitória ou serviço indisponível.</td>
+<td>Repetir com limite, intervalo progressivo e o mesmo identificador quando permitido.</td>
+</tr>
+</tbody></table>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Solicitação ou evento recebido&quot;] --&gt; B[&quot;Autenticação e validação do contrato&quot;]
+    B --&gt; C{&quot;Válido?&quot;}
+    C --&gt;|Não| D[&quot;Rejeitar com motivo&quot;]
+    C --&gt;|Sim| E{&quot;Identificador já registrado?&quot;}
+    E --&gt;|Sim| F{&quot;Conteúdo compatível?&quot;}
+    F --&gt;|Sim| G[&quot;Retornar resultado existente&lt;br/&gt;Sem repetir efeito&quot;]
+    F --&gt;|Não| H[&quot;Registrar conflito e rejeitar&quot;]
+    E --&gt;|Não| I[&quot;Gravar identidade e conteúdo durável&quot;]
+    I --&gt; J[&quot;Aplicar ou enfileirar ação conforme contrato&quot;]
+    J --&gt; K{&quot;Resultado conhecido?&quot;}
+    K --&gt;|Sim| L[&quot;Atualizar estado e confirmar&quot;]
+    K --&gt;|Não| M[&quot;Consultar estado e conciliar&quot;]
+    M --&gt; N{&quot;Falha transitória confirmada?&quot;}
+    N --&gt;|Sim| O[&quot;Nova tentativa limitada com mesma identidade&quot;]
+    O --&gt; J
+    N --&gt;|Não| P[&quot;Registrar pendência para investigação&quot;]
+    L &amp; G --&gt; Q[&quot;Histórico correlacionado&quot;]
+    D &amp; H &amp; P --&gt; Q
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,G,I,J,L,Q normal
+class C,E,F,K,N decision
+class D,H,M,O,P exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>A persistência da identidade e a aplicação do efeito precisam ter garantias adequadas ao desenho (por exemplo, transação, restrição de unicidade e registro de estado). Timeout não equivale a falha de execução. A nova tentativa só é segura quando a operação é idempotente ou o estado anterior foi reconciliado.</p>
+<h3>12. Segurança, observabilidade e evolução do contrato</h3>
+<ul>
+<li>Autenticação entre serviços com credenciais de máquina, conforme padrão acordado (por exemplo, OAuth 2.0, mTLS ou mecanismo do fornecedor).</li>
+<li>Autorização por ambiente, sistema e escopo; comunicação criptografada e credenciais fora do código e dos logs.</li>
+<li>Validação de esquema, limites de tamanho, versão da mensagem, assinatura de callbacks quando exigida pelo contrato e proteção contra repetição indevida.</li>
+<li>Registro de eventos com identificador, correlação, direção, estado, latência e motivo de falha, evitando conteúdo sensível desnecessário.</li>
+<li>Métricas de volume de eventos, taxa de confirmação, tempo de confirmação, acúmulo de pendências e divergências de reconciliação.</li>
+<li>Controle de mudanças com versionamento, documentação dos campos obrigatórios, compatibilidade, cenários de erro e critérios de aceite.</li>
+</ul>
+<h2>Preparação técnica e homologação</h2>
+<h3>13. Processo de consultoria e validação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Diagnóstico dos sistemas existentes&quot;] --&gt; B[&quot;Mapear processos e responsabilidades&quot;]
+    B --&gt; C[&quot;Inventariar interfaces e restrições do fornecedor&quot;]
+    C --&gt; D[&quot;Definir contrato de APIs e eventos&quot;]
+    D --&gt; E[&quot;Criar cenários e dados de homologação&quot;]
+    E --&gt; F[&quot;Teste isolado de cada interface&quot;]
+    F --&gt; G{&quot;Contrato e comportamento validados?&quot;}
+    G --&gt;|Não| H[&quot;Documentar falha e orientar correção&quot;]
+    H --&gt; F
+    G --&gt;|Sim| I[&quot;Teste integrado ponta a ponta&quot;]
+    I --&gt; J[&quot;Testar exceções, duplicidade e indisponibilidade&quot;]
+    J --&gt; K[&quot;Reconciliar estados WMS, WCS e execução&quot;]
+    K --&gt; L{&quot;Critérios de aceite atendidos?&quot;}
+    L --&gt;|Não| H
+    L --&gt;|Sim| M[&quot;Documentação, evidências e plano de implantação&quot;]
+    M --&gt; N[&quot;Aprovação pelos times responsáveis&quot;]
+
+<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,C,D,E,F,I,J,K,M,N normal
+class G,L decision
+class H exception&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>14. Cenários de teste de referência</h3>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Critério de aceite ilustrativo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tarefa normal</td>
+<td>Volume, tarefa, destino e evento de resultado correlacionados corretamente.</td>
+</tr>
+<tr>
+<td>Volume sem leitura</td>
+<td>Exceção registrada e encaminhada sem confirmar destino fictício.</td>
+</tr>
+<tr>
+<td>Destino indisponível</td>
+<td>Pendência identificada e tratada de acordo com a regra acordada.</td>
+</tr>
+<tr>
+<td>Evento duplicado</td>
+<td>Mesmo evento não gera atualização financeira, logística ou física duplicada.</td>
+</tr>
+<tr>
+<td>Evento fora de ordem</td>
+<td>Estado anterior não sobrescreve indevidamente um estado posterior confirmado.</td>
+</tr>
+<tr>
+<td>Timeout após envio</td>
+<td>Estado consultado antes de repetir uma ação potencialmente já executada.</td>
+</tr>
+<tr>
+<td>Serviço indisponível</td>
+<td>Pendências persistidas ou recuperáveis segundo o contrato; retomada e reconciliação verificadas.</td>
+</tr>
+<tr>
+<td>Retorno divergente</td>
+<td>Destino solicitado e resultado informado comparados; exceção auditável.</td>
+</tr>
+<tr>
+<td>Recuperação / reinicialização</td>
+<td>Estado persistido e retomada testada sem perda ou duplicação de efeitos.</td>
+</tr>
+<tr>
+<td>Carga e desempenho</td>
+<td>Latência, vazão, capacidade de filas e limites testados conforme metas acordadas com o fornecedor.</td>
+</tr>
+</tbody></table>
+<p>Interfaces, responsabilidades, protocolos, critérios de segurança e parâmetros de desempenho são definidos conforme os equipamentos, os sistemas e as necessidades operacionais de cada projeto.</p>
+<h2>Entregáveis possíveis</h2>
+<ul>
+<li>Mapeamento de eventos e interfaces.</li>
+<li>Documentação de integração e requisitos técnicos.</li>
+<li>Recomendações de arquitetura e critérios de validação.</li>
+<li>Plano técnico de preparação para a automação.</li>
+</ul>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

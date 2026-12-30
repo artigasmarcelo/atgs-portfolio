@@ -1,0 +1,2 @@
+// Renderiza os diagramas publicados, sem depender do repositório de origem.
+try { const {default:mermaid}=await import('https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs'); mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral'}); await mermaid.run({querySelector:'.mermaid'}); } catch (error) { console.warn('Diagramas disponíveis em formato textual.',error); }

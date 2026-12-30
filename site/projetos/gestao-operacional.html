@@ -1,0 +1,126 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sistema de gestão operacional | ATGS Tecnologia</title><link rel="icon" href="../assets/favicon.svg"><link rel="stylesheet" href="estudos.css"></head><body><header class="study-head"><a href="../" aria-label="ATGS Tecnologia – Página inicial"><img src="../assets/brand.svg" alt="ATGS Tecnologia"></a><nav><a href="../">Início</a><a href="./">Estudos técnicos</a><a href="../#contato">Contato</a></nav></header><main class="study"><article><h1>Sistema de gestão operacional</h1>
+<p><a href="./">← Voltar ao portfólio</a></p>
+<p><strong>Área:</strong> Gestão empresarial · Operações · Financeiro</p>
+<h2>Desafio</h2>
+<p>Organizar atividades operacionais e financeiras em uma plataforma que facilite o acompanhamento dos registros e a rastreabilidade.</p>
+<h2>Solução</h2>
+<p>Sistema web com gestão de produtos, estoque, registros financeiros, contas a pagar e receber, emissão de registros e relatórios operacionais.</p>
+<h2>Destaques técnicos</h2>
+<ul>
+<li>Organização de contas e estados de operações financeiras.</li>
+<li>Registro de ações e histórico para auditoria.</li>
+<li>Identificação de produtos por etiquetas e QR Code.</li>
+<li>Separação de ambientes de desenvolvimento, homologação e produção.</li>
+<li>Rotinas de backup e armazenamento de arquivos.</li>
+</ul>
+<h2>Interfaces do sistema</h2>
+<p>As interfaces apresentam os módulos de gestão operacional, controle financeiro e auditoria com dados de exemplo.</p>
+<h3>Resumo financeiro</h3>
+<p>Indicadores do período, valores pagos e recebidos, saldos pendentes e acompanhamento visual das movimentações. Todos os valores são fictícios.</p>
+<p><img src="../assets/gestao-financeiro-dashboard-demo.png" alt="Resumo financeiro do sistema de gestão com valores de demonstração"></p>
+<h3>Auditoria administrativa</h3>
+<p>Indicadores de atividades e lista de eventos por usuário, módulo, ação e referência. Os registros não correspondem a operações reais.</p>
+<p><img src="../assets/gestao-auditoria-demo.png" alt="Painel de auditoria administrativa com registros fictícios"></p>
+<h2>Visão funcional e arquitetura</h2>
+<p>A plataforma organiza o ciclo de atendimento técnico de equipamentos, os registros comerciais e os controles financeiros. O projeto usa uma aplicação web com backend TypeScript em Cloudflare Workers, persistência D1 e armazenamento de fotos em R2.</p>
+<h3>1. Arquitetura da aplicação</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    U[&quot;Operadores e administração&quot;] --&gt; WEB[&quot;Interface web modular&quot;]
+    WEB --&gt; API[&quot;API TypeScript&lt;br/&gt;Cloudflare Workers&quot;]
+    API --&gt; AUTH[&quot;Autenticação e permissões por grupo e ação&quot;]
+    AUTH --&gt; CAD[&quot;Clientes e cadastro de equipamentos&quot;]
+    AUTH --&gt; OP[&quot;Entradas, saídas e histórico técnico&quot;]
+    AUTH --&gt; ORC[&quot;Orçamentos e referências comerciais&quot;]
+    AUTH --&gt; FIN[&quot;Financeiro, faturamento e recibos&quot;]
+    AUTH --&gt; REL[&quot;Relatórios técnicos e gerenciais&quot;]
+    AUTH --&gt; AUD[&quot;Auditoria&quot;]
+    CAD &amp; OP &amp; ORC &amp; FIN &amp; REL &amp; AUD --&gt; DB[(&quot;Cloudflare D1&quot;)]
+    OP --&gt; R2[(&quot;Cloudflare R2&lt;br/&gt;Fotos de equipamentos&quot;)]
+    ORC --&gt; EMAIL[&quot;Envio de orçamentos por e-mail&quot;]
+    OP --&gt; LABEL[&quot;Etiquetas e QR Code&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+class AUTH,CAD,OP,ORC,FIN,REL,AUD core
+class DB,R2 storage
+class WEB,API,EMAIL,LABEL interface&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>2. Ciclo de atendimento técnico e comercial</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    A[&quot;Cadastro do cliente e equipamento&quot;] --&gt; B[&quot;Registro de entrada&quot;]
+    B --&gt; C[&quot;Identificação por etiqueta e QR Code&quot;]
+    B --&gt; D[&quot;Fotos e informações técnicas&quot;]
+    C &amp; D --&gt; E[&quot;Avaliação e registros técnicos&quot;]
+    E --&gt; F[&quot;Orçamento de peças e serviços&quot;]
+    F --&gt; G[&quot;Envio e acompanhamento da proposta&quot;]
+    G --&gt; H{&quot;Situação do orçamento&quot;}
+    H --&gt;|Aprovado| I[&quot;Execução e registros comerciais&quot;]
+    H --&gt;|Não aprovado| J[&quot;Tratamento conforme situação&quot;]
+    H --&gt;|Em análise| G
+    I --&gt; K[&quot;Faturamento e financeiro&quot;]
+    I &amp; J --&gt; L[&quot;Registro de saída do equipamento&quot;]
+    L --&gt; M[&quot;Histórico do cliente e equipamento&quot;]
+    K --&gt; N[&quot;Contas e recibos&quot;]
+    B &amp; F &amp; K &amp; L -.-&gt; O[&quot;Auditoria&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class A,B,C,D,E,F,G,I,J,K,L,M,N core
+class H,O control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<p>O diagrama apresenta a relação entre entrada, avaliação, orçamento e saída. Nem todo atendimento percorre as mesmas etapas, e os registros comerciais variam conforme a situação do equipamento e a aprovação da proposta.</p>
+<h3>3. Controle financeiro e rastreabilidade</h3>
+<div class="diagram"><pre class="mermaid">flowchart TD
+    REG[&quot;Registros comerciais e financeiros&quot;] --&gt; AR[&quot;Contas a receber&quot;]
+    REG --&gt; AP[&quot;Contas a pagar&quot;]
+    AR &amp; AP --&gt; PARC[&quot;Parcelamentos e vencimentos&quot;]
+    PARC --&gt; MOVE[&quot;Registro de recebimento ou pagamento&quot;]
+    MOVE --&gt; STATUS[&quot;Atualização da situação da conta&quot;]
+    MOVE --&gt; REV[&quot;Estorno quando aplicável&quot;]
+    REV --&gt; STATUS
+    STATUS --&gt; REPORT[&quot;Consultas, recibos e relatórios&quot;]
+    MOVE &amp; REV -.-&gt; AUD[&quot;Trilha de auditoria&quot;]
+
+<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+class REG,AR,AP,PARC,MOVE,STATUS,REPORT core
+class REV,AUD control&lt;/pre&gt;&lt;/div&gt;
+</code></pre>
+<h3>4. Recursos de engenharia</h3>
+<table>
+<thead>
+<tr>
+<th>Área</th>
+<th>Recursos do projeto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Operação</td>
+<td>Cadastros, entradas, saídas, histórico de serviços, identificação e registros técnicos.</td>
+</tr>
+<tr>
+<td>Comercial</td>
+<td>Orçamentos detalhados, vínculo com registros operacionais e envio por e-mail.</td>
+</tr>
+<tr>
+<td>Financeiro</td>
+<td>Contas a pagar e receber, parcelamentos, registros, estornos e recibos.</td>
+</tr>
+<tr>
+<td>Documentação</td>
+<td>Fotos em armazenamento de objetos, relatórios técnicos e impressão configurável.</td>
+</tr>
+<tr>
+<td>Segurança</td>
+<td>Login individual, grupos, permissões por ação e auditoria.</td>
+</tr>
+<tr>
+<td>Infraestrutura</td>
+<td>Workers, D1, R2, migrations, versionamento Git e ambientes separados.</td>
+</tr>
+</tbody></table>
+<p>Os diagramas resumem os módulos e as estruturas de informação do projeto.</p>
+<h2>Confidencialidade</h2>
+<p>A empresa atendida, os dados financeiros e os detalhes operacionais internos foram omitidos.</p>
+</article></main><footer><a href="../">ATGS Tecnologia · Voltar ao portfólio</a></footer><script type="module" src="diagramas.js"></script></body></html>

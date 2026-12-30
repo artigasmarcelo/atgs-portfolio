@@ -39,13 +39,12 @@
     ORC --&gt; EMAIL[&quot;Envio de orçamentos por e-mail&quot;]
     OP --&gt; LABEL[&quot;Etiquetas e QR Code&quot;]
 
-<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
-classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-class AUTH,CAD,OP,ORC,FIN,REL,AUD core
-class DB,R2 storage
-class WEB,API,EMAIL,LABEL interface&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    class AUTH,CAD,OP,ORC,FIN,REL,AUD core
+    class DB,R2 storage
+    class WEB,API,EMAIL,LABEL interface</pre></div>
 <h3>2. Ciclo de atendimento técnico e comercial</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
     A[&quot;Cadastro do cliente e equipamento&quot;] --&gt; B[&quot;Registro de entrada&quot;]
@@ -64,11 +63,10 @@ class WEB,API,EMAIL,LABEL interface&lt;/pre&gt;&lt;/div&gt;
     K --&gt; N[&quot;Contas e recibos&quot;]
     B &amp; F &amp; K &amp; L -.-&gt; O[&quot;Auditoria&quot;]
 
-<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,C,D,E,F,G,I,J,K,L,M,N core
-class H,O control&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,C,D,E,F,G,I,J,K,L,M,N core
+    class H,O control</pre></div>
 <p>O diagrama apresenta a relação entre entrada, avaliação, orçamento e saída. Nem todo atendimento percorre as mesmas etapas, e os registros comerciais variam conforme a situação do equipamento e a aprovação da proposta.</p>
 <h3>3. Controle financeiro e rastreabilidade</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -82,11 +80,10 @@ class H,O control&lt;/pre&gt;&lt;/div&gt;
     STATUS --&gt; REPORT[&quot;Consultas, recibos e relatórios&quot;]
     MOVE &amp; REV -.-&gt; AUD[&quot;Trilha de auditoria&quot;]
 
-<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
-class REG,AR,AP,PARC,MOVE,STATUS,REPORT core
-class REV,AUD control&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class REG,AR,AP,PARC,MOVE,STATUS,REPORT core
+    class REV,AUD control</pre></div>
 <h3>4. Recursos de engenharia</h3>
 <table>
 <thead>

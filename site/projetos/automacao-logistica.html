@@ -36,33 +36,32 @@
         WMS --&gt; IN &amp; EST &amp; OUT
     end
 
-<pre><code>OUT --&amp;gt;|Tarefas, volumes e destinos| INT
-INT --&amp;gt;|Confirmações e exceções| WMS
-subgraph I[&amp;quot;Integração de sistemas&amp;quot;]
-    INT[&amp;quot;Serviço de integração / API&amp;quot;]
-    MAP[&amp;quot;Validação e mapeamento de dados&amp;quot;]
-    PERSIST[&amp;quot;Persistência de eventos e correlação&amp;quot;]
-    MON[&amp;quot;Monitoramento e reconciliação&amp;quot;]
-    INT --&amp;gt; MAP &amp;amp; PERSIST &amp;amp; MON
-end
-INT &amp;lt;--&amp;gt;|Solicitações e eventos| WCS
-subgraph C[&amp;quot;WCS | Coordenação da automação&amp;quot;]
-    WCS[&amp;quot;Gerenciamento de tarefas e estados&amp;quot;]
-    ROUTE[&amp;quot;Regras de destino e capacidade&amp;quot;]
-    EQ[&amp;quot;Interface de comunicação com equipamentos&amp;quot;]
-    WCS --&amp;gt; ROUTE --&amp;gt; EQ
-end
-EQ &amp;lt;--&amp;gt; PLC[&amp;quot;Controle industrial&amp;lt;br/&amp;gt;Conforme fornecedor e projeto&amp;quot;]
-PLC &amp;lt;--&amp;gt; S[&amp;quot;Sorter, leitores e transportadores&amp;quot;]
-WCS -.-&amp;gt; MON
+    OUT --&gt;|Tarefas, volumes e destinos| INT
+    INT --&gt;|Confirmações e exceções| WMS
+    subgraph I[&quot;Integração de sistemas&quot;]
+        INT[&quot;Serviço de integração / API&quot;]
+        MAP[&quot;Validação e mapeamento de dados&quot;]
+        PERSIST[&quot;Persistência de eventos e correlação&quot;]
+        MON[&quot;Monitoramento e reconciliação&quot;]
+        INT --&gt; MAP &amp; PERSIST &amp; MON
+    end
+    INT &lt;--&gt;|Solicitações e eventos| WCS
+    subgraph C[&quot;WCS | Coordenação da automação&quot;]
+        WCS[&quot;Gerenciamento de tarefas e estados&quot;]
+        ROUTE[&quot;Regras de destino e capacidade&quot;]
+        EQ[&quot;Interface de comunicação com equipamentos&quot;]
+        WCS --&gt; ROUTE --&gt; EQ
+    end
+    EQ &lt;--&gt; PLC[&quot;Controle industrial&lt;br/&gt;Conforme fornecedor e projeto&quot;]
+    PLC &lt;--&gt; S[&quot;Sorter, leitores e transportadores&quot;]
+    WCS -.-&gt; MON
 
-classDef business fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef equipment fill:#fef3c7,stroke:#d97706,color:#78350f
-class ERP,WMS,IN,EST,OUT business
-class INT,MAP,PERSIST,MON,WCS,ROUTE,EQ integration
-class PLC,S equipment&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef business fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef equipment fill:#fef3c7,stroke:#d97706,color:#78350f
+    class ERP,WMS,IN,EST,OUT business
+    class INT,MAP,PERSIST,MON,WCS,ROUTE,EQ integration
+    class PLC,S equipment</pre></div>
 <table>
 <thead>
 <tr>
@@ -118,13 +117,12 @@ class PLC,S equipment&lt;/pre&gt;&lt;/div&gt;
     O --&gt; P[&quot;Disponibilizar estoque conforme regras&quot;]
     I &amp; N &amp; H -.-&gt; AUD[&quot;Histórico e rastreabilidade&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,C,D,I,J,M,N,O,P normal
-class E,G,K decision
-class F,H,L,AUD exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,C,D,I,J,M,N,O,P normal
+    class E,G,K decision
+    class F,H,L,AUD exception</pre></div>
 <p>O fluxo considera entrada física, validação documental, regras de compatibilidade de endereço e liberação de estoque. Produtos com controle de lote, validade, temperatura, número de série ou qualidade podem exigir etapas adicionais.</p>
 <h3>3. Estoque, reposição e inventário</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -147,13 +145,12 @@ class F,H,L,AUD exception&lt;/pre&gt;&lt;/div&gt;
     P --&gt; M
     F &amp; O -.-&gt; R[&quot;Trilha de movimentações&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,D,E,F,G,H,I,J,L,Q normal
-class C,K,N decision
-class M,O,P,R exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,D,E,F,G,H,I,J,L,Q normal
+    class C,K,N decision
+    class M,O,P,R exception</pre></div>
 <p>O desenho separa a reposição operacional da correção de inventário. A alteração de saldo deve respeitar as permissões, os motivos definidos e o histórico de movimentações.</p>
 <h3>4. Pedido, ondas, picking, packing e expedição</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -184,13 +181,12 @@ class M,O,P,R exception&lt;/pre&gt;&lt;/div&gt;
     U --&gt; V[&quot;Atualizar saldo e pedido no WMS&quot;]
     V --&gt; W[&quot;Retorno ao ERP / OMS&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,F,G,H,L,M,S,T,U,V,W normal
-class C,I,N,O,P,Q integration
-class D,E,J,K,R exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,F,G,H,L,M,S,T,U,V,W normal
+    class C,I,N,O,P,Q integration
+    class D,E,J,K,R exception</pre></div>
 <p>Os marcos de reserva, separação, classificação e expedição são distintos. O contato com o sorter não comprova a saída física do pedido. A baixa de estoque e as confirmações ao ERP devem seguir a política de negócio definida para cada etapa.</p>
 <h2>WCS | Supervisão da automação e sorter</h2>
 <h3>5. Ciclo de classificação de um volume</h3>
@@ -216,13 +212,12 @@ class D,E,J,K,R exception&lt;/pre&gt;&lt;/div&gt;
     EX --&gt; RET[&quot;Publicar estado e motivo ao WMS&quot;]
     B &amp; F &amp; M &amp; EX -.-&gt; LOG[&quot;Histórico de eventos e correlação&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,E,F,H,J,K,M,N,O normal
-class C,G,I,L integration
-class D,X,Y,Z,EX,RET,LOG exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef integration fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,E,F,H,J,K,M,N,O normal
+    class C,G,I,L integration
+    class D,X,Y,Z,EX,RET,LOG exception</pre></div>
 <p>O recebimento de uma tarefa é um marco de integração; a leitura, o direcionamento e a confirmação física são marcos operacionais independentes. A implementação real depende das interfaces e das condições de segurança da linha.</p>
 <h3>6. Exceções operacionais, disponibilidade de destinos e retomada</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -247,13 +242,12 @@ class D,X,Y,Z,EX,RET,LOG exception&lt;/pre&gt;&lt;/div&gt;
     O &amp; P &amp; Q --&gt; R[&quot;Reconciliar WMS, WCS e retorno físico&quot;]
     R --&gt; S[&quot;Encerrar pendência e preservar histórico&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class G,H,J,K,O,P,Q,R,S normal
-class B,I,L,N decision
-class A,C,D,E,F,M exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class G,H,J,K,O,P,Q,R,S normal
+    class B,I,L,N decision
+    class A,C,D,E,F,M exception</pre></div>
 <p>Reprocessar uma mensagem não significa executar fisicamente o volume outra vez. Antes de criar nova tarefa, é necessário conciliar a situação real e a autorização operacional. Regras de recirculação ou desvio para conferência somente se aplicam quando previstas pelo fornecedor, pelo projeto e pela operação segura.</p>
 <h2>Integração WMS e WCS | APIs, contratos e eventos</h2>
 <p>Os exemplos de API a seguir compõem um contrato de referência para o planejamento da integração. Protocolos, endpoints, esquemas, autenticação e semântica HTTP são definidos e validados com os responsáveis pelos sistemas e fornecedores.</p>
@@ -289,8 +283,6 @@ class A,C,D,E,F,M exception&lt;/pre&gt;&lt;/div&gt;
     else Tarefa rejeitada
         W-&gt;&gt;W: Analisar motivo e corrigir demanda
     end</pre></div>
-
-
 <p>Há três confirmações distintas: recebimento persistido pela integração, aceite operacional da tarefa pelo WCS e resultado físico da classificação. O WMS não deve confundir essas confirmações.</p>
 <h3>8. Exemplo de catálogo de endpoints REST</h3>
 <table>
@@ -459,8 +451,6 @@ X-Correlation-Id: DEMO-0008462
     Rejeitada --&gt; [*]
     ConfirmadaWMS --&gt; [*]
     EncerradaComExcecao --&gt; [*]</pre></div>
-
-
 <p>O modelo é ilustrativo. As transições reais, inclusive cancelamentos, correções, reabertura e eventual criação de uma nova tarefa, dependem do contrato. Um estado final não deve ser sobrescrito por um evento atrasado sem regra explícita de reconciliação.</p>
 <h3>11. Retornos, idempotência e tolerância a falhas</h3>
 <table>
@@ -527,13 +517,12 @@ X-Correlation-Id: DEMO-0008462
     L &amp; G --&gt; Q[&quot;Histórico correlacionado&quot;]
     D &amp; H &amp; P --&gt; Q
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,G,I,J,L,Q normal
-class C,E,F,K,N decision
-class D,H,M,O,P exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,G,I,J,L,Q normal
+    class C,E,F,K,N decision
+    class D,H,M,O,P exception</pre></div>
 <p>A persistência da identidade e a aplicação do efeito precisam ter garantias adequadas ao desenho (por exemplo, transação, restrição de unicidade e registro de estado). Timeout não equivale a falha de execução. A nova tentativa só é segura quando a operação é idempotente ou o estado anterior foi reconciliado.</p>
 <h3>12. Segurança, observabilidade e evolução do contrato</h3>
 <ul>
@@ -563,13 +552,12 @@ class D,H,M,O,P exception&lt;/pre&gt;&lt;/div&gt;
     L --&gt;|Sim| M[&quot;Documentação, evidências e plano de implantação&quot;]
     M --&gt; N[&quot;Aprovação pelos times responsáveis&quot;]
 
-<pre><code>classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,C,D,E,F,I,J,K,M,N normal
-class G,L decision
-class H exception&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef normal fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef decision fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef exception fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,C,D,E,F,I,J,K,M,N normal
+    class G,L decision
+    class H exception</pre></div>
 <h3>14. Cenários de teste de referência</h3>
 <table>
 <thead>

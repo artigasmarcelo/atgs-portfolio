@@ -70,35 +70,34 @@
     API --&gt; AUTH[&quot;Autenticação, sessão e permissões&quot;]
     AUTH --&gt; CONTEXT[&quot;Contexto da empresa&quot;]
 
-<pre><code>subgraph MOD[&amp;quot;Módulos de negócio&amp;quot;]
-    direction TB
-    OP[&amp;quot;Operação&amp;lt;br/&amp;gt;Períodos, salão, balcão e delivery&amp;quot;]
-    PED[&amp;quot;Pedidos e pagamentos&amp;lt;br/&amp;gt;Itens, contas e cancelamentos&amp;quot;]
-    CAD[&amp;quot;Cadastros&amp;lt;br/&amp;gt;Produtos, categorias e clientes&amp;quot;]
-    FIN[&amp;quot;Financeiro&amp;lt;br/&amp;gt;Caixa e movimentações&amp;quot;]
-    STORE[&amp;quot;Loja&amp;lt;br/&amp;gt;Estoque e vendas&amp;quot;]
-    REP[&amp;quot;Relatórios gerenciais&amp;quot;]
-    CONF[&amp;quot;Configurações&amp;lt;br/&amp;gt;Impressão e fiscal&amp;quot;]
-    INT[&amp;quot;Integrações externas&amp;quot;]
-end
+    subgraph MOD[&quot;Módulos de negócio&quot;]
+        direction TB
+        OP[&quot;Operação&lt;br/&gt;Períodos, salão, balcão e delivery&quot;]
+        PED[&quot;Pedidos e pagamentos&lt;br/&gt;Itens, contas e cancelamentos&quot;]
+        CAD[&quot;Cadastros&lt;br/&gt;Produtos, categorias e clientes&quot;]
+        FIN[&quot;Financeiro&lt;br/&gt;Caixa e movimentações&quot;]
+        STORE[&quot;Loja&lt;br/&gt;Estoque e vendas&quot;]
+        REP[&quot;Relatórios gerenciais&quot;]
+        CONF[&quot;Configurações&lt;br/&gt;Impressão e fiscal&quot;]
+        INT[&quot;Integrações externas&quot;]
+    end
 
-CONTEXT --&amp;gt; OP &amp;amp; PED &amp;amp; CAD &amp;amp; FIN &amp;amp; STORE &amp;amp; REP &amp;amp; CONF &amp;amp; INT
-CONTEXT --&amp;gt; AUD[&amp;quot;Auditoria e rastreabilidade&amp;quot;]
-OP &amp;amp; PED &amp;amp; CAD &amp;amp; FIN &amp;amp; STORE &amp;amp; REP &amp;amp; CONF &amp;amp; INT &amp;amp; AUD --&amp;gt; ORM[&amp;quot;Prisma ORM&amp;quot;]
-ORM --&amp;gt; DB[(&amp;quot;PostgreSQL&amp;lt;br/&amp;gt;Dados vinculados à empresa&amp;quot;)]
-INT &amp;lt;--&amp;gt; FOOD[&amp;quot;Plataformas de delivery&amp;quot;]
-CONF --&amp;gt; IMP[&amp;quot;Configuração de impressoras&amp;quot;]
-CONF -.-&amp;gt; FISC[&amp;quot;Emissão fiscal em evolução&amp;quot;]
+    CONTEXT --&gt; OP &amp; PED &amp; CAD &amp; FIN &amp; STORE &amp; REP &amp; CONF &amp; INT
+    CONTEXT --&gt; AUD[&quot;Auditoria e rastreabilidade&quot;]
+    OP &amp; PED &amp; CAD &amp; FIN &amp; STORE &amp; REP &amp; CONF &amp; INT &amp; AUD --&gt; ORM[&quot;Prisma ORM&quot;]
+    ORM --&gt; DB[(&quot;PostgreSQL&lt;br/&gt;Dados vinculados à empresa&quot;)]
+    INT &lt;--&gt; FOOD[&quot;Plataformas de delivery&quot;]
+    CONF --&gt; IMP[&quot;Configuração de impressoras&quot;]
+    CONF -.-&gt; FISC[&quot;Emissão fiscal em evolução&quot;]
 
-classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
-classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
-class WEB,API interface
-class AUTH,CONTEXT,OP,PED,CAD,FIN,STORE,REP,CONF,INT,AUD core
-class ORM,DB storage
-class FOOD,IMP,FISC external&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef external fill:#f3e8ff,stroke:#9333ea,color:#581c87
+    class WEB,API interface
+    class AUTH,CONTEXT,OP,PED,CAD,FIN,STORE,REP,CONF,INT,AUD core
+    class ORM,DB storage
+    class FOOD,IMP,FISC external</pre></div>
 <table>
 <thead>
 <tr>
@@ -135,28 +134,27 @@ class FOOD,IMP,FISC external&lt;/pre&gt;&lt;/div&gt;
     START --&gt; DEL[&quot;Delivery próprio&quot;]
     START --&gt; APP[&quot;Aplicativos externos&quot;]
 
-<pre><code>SAL &amp;amp; BAL &amp;amp; DEL --&amp;gt; PED[&amp;quot;Pedido interno&amp;lt;br/&amp;gt;Produtos, itens e valores&amp;quot;]
-PED --&amp;gt; AT[&amp;quot;Acompanhamento do atendimento&amp;quot;]
-AT --&amp;gt; ACC[&amp;quot;Conta ou total do pedido&amp;quot;]
-ACC --&amp;gt; PAY[&amp;quot;Registro do pagamento&amp;quot;]
-PAY --&amp;gt; END[&amp;quot;Encerramento do atendimento&amp;quot;]
-END --&amp;gt; CASH[&amp;quot;Movimentações e fechamento de caixa&amp;quot;]
-CASH --&amp;gt; REPORT[&amp;quot;Relatórios de vendas, produtos,&amp;lt;br/&amp;gt;canais, pagamentos e caixa&amp;quot;]
+    SAL &amp; BAL &amp; DEL --&gt; PED[&quot;Pedido interno&lt;br/&gt;Produtos, itens e valores&quot;]
+    PED --&gt; AT[&quot;Acompanhamento do atendimento&quot;]
+    AT --&gt; ACC[&quot;Conta ou total do pedido&quot;]
+    ACC --&gt; PAY[&quot;Registro do pagamento&quot;]
+    PAY --&gt; END[&quot;Encerramento do atendimento&quot;]
+    END --&gt; CASH[&quot;Movimentações e fechamento de caixa&quot;]
+    CASH --&gt; REPORT[&quot;Relatórios de vendas, produtos,&lt;br/&gt;canais, pagamentos e caixa&quot;]
 
-APP --&amp;gt; EXT[&amp;quot;Central de pedidos externos&amp;quot;]
-EXT --&amp;gt; STATE[&amp;quot;Recebimento e acompanhamento&amp;lt;br/&amp;gt;dos estados de cada plataforma&amp;quot;]
-STATE --&amp;gt; ACT[&amp;quot;Ações conforme o conector&amp;lt;br/&amp;gt;Confirmação, preparo e entrega&amp;quot;]
+    APP --&gt; EXT[&quot;Central de pedidos externos&quot;]
+    EXT --&gt; STATE[&quot;Recebimento e acompanhamento&lt;br/&gt;dos estados de cada plataforma&quot;]
+    STATE --&gt; ACT[&quot;Ações conforme o conector&lt;br/&gt;Confirmação, preparo e entrega&quot;]
 
-PED -.-&amp;gt; PRINT[&amp;quot;Impressão configurável&amp;quot;]
-AT &amp;amp; PAY &amp;amp; CASH -.-&amp;gt; AUD[&amp;quot;Registros de auditoria&amp;quot;]
+    PED -.-&gt; PRINT[&quot;Impressão configurável&quot;]
+    AT &amp; PAY &amp; CASH -.-&gt; AUD[&quot;Registros de auditoria&quot;]
 
-classDef primary fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef external fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
-class START,SAL,BAL,DEL,PED,AT,ACC,PAY,END primary
-class APP,EXT,STATE,ACT external
-class PRINT,AUD,CASH,REPORT control&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef primary fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef external fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class START,SAL,BAL,DEL,PED,AT,ACC,PAY,END primary
+    class APP,EXT,STATE,ACT external
+    class PRINT,AUD,CASH,REPORT control</pre></div>
 <p>A operação interna e os pedidos externos são apresentados em fluxos distintos. Cada plataforma de delivery possui seus próprios estados e regras de integração. O fechamento financeiro interno considera os lançamentos registrados no sistema, sem pressupor conciliação automática com todas as plataformas.</p>
 <h3>3. Integrações de delivery e estágio dos conectores</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -165,25 +163,24 @@ class PRINT,AUD,CASH,REPORT control&lt;/pre&gt;&lt;/div&gt;
     K[&quot;Keeta&lt;br/&gt;Planejado&quot;] -.-&gt; FUT[&quot;Estrutura para expansão&quot;]
     UB[&quot;Uber&lt;br/&gt;Previsto&quot;] -.-&gt; FUT
 
-<pre><code>IFC &amp;amp; N99C --&amp;gt; EVT[&amp;quot;Eventos e pedidos externos&amp;quot;]
-EVT --&amp;gt; STORE[(&amp;quot;Persistência de pedidos,&amp;lt;br/&amp;gt;eventos e estados externos&amp;quot;)]
-IFC &amp;amp; N99C --&amp;gt; LOG[&amp;quot;Logs e diagnóstico&amp;quot;]
-STORE --&amp;gt; VIEW[&amp;quot;Acompanhamento operacional&amp;lt;br/&amp;gt;Conforme suporte de cada conector&amp;quot;]
-VIEW --&amp;gt; ACT[&amp;quot;Ações permitidas por plataforma&amp;quot;]
-ACT --&amp;gt; IFC &amp;amp; N99C
+    IFC &amp; N99C --&gt; EVT[&quot;Eventos e pedidos externos&quot;]
+    EVT --&gt; STORE[(&quot;Persistência de pedidos,&lt;br/&gt;eventos e estados externos&quot;)]
+    IFC &amp; N99C --&gt; LOG[&quot;Logs e diagnóstico&quot;]
+    STORE --&gt; VIEW[&quot;Acompanhamento operacional&lt;br/&gt;Conforme suporte de cada conector&quot;]
+    VIEW --&gt; ACT[&quot;Ações permitidas por plataforma&quot;]
+    ACT --&gt; IFC &amp; N99C
 
-IFC &amp;lt;--&amp;gt; SHIP[&amp;quot;iFood Shipping&amp;lt;br/&amp;gt;Cotações, entregas e rastreamento&amp;quot;]
-FUT -.-&amp;gt; EVT
+    IFC &lt;--&gt; SHIP[&quot;iFood Shipping&lt;br/&gt;Cotações, entregas e rastreamento&quot;]
+    FUT -.-&gt; EVT
 
-classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef testing fill:#fef3c7,stroke:#d97706,color:#78350f
-classDef planned fill:#f1f5f9,stroke:#64748b,color:#334155
-classDef processing fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-class IF,IFC,SHIP active
-class N99,N99C testing
-class K,UB,FUT planned
-class EVT,STORE,LOG,VIEW,ACT processing&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef active fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef testing fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef planned fill:#f1f5f9,stroke:#64748b,color:#334155
+    classDef processing fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    class IF,IFC,SHIP active
+    class N99,N99C testing
+    class K,UB,FUT planned
+    class EVT,STORE,LOG,VIEW,ACT processing</pre></div>
 <p>As ações disponíveis variam por provedor. O iFood possui fluxos de autorização, eventos, pedidos e logística em implementação e validação. O 99Food permanece em homologação. O suporte operacional completo e a liberação comercial de cada integração dependem das validações correspondentes. Keeta e Uber aparecem como possibilidades de expansão, não como integrações concluídas.</p>
 <h3>4. Organização dos dados e controle multiempresa</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -197,25 +194,24 @@ class EVT,STORE,LOG,VIEW,ACT processing&lt;/pre&gt;&lt;/div&gt;
     E --&gt; LOJA[&quot;Loja, estoque e vendas&quot;]
     E --&gt; AUD[&quot;Auditoria&quot;]
 
-<pre><code>M --&amp;gt; AT[&amp;quot;Atendimentos&amp;quot;]
-P --&amp;gt; AT
-AT --&amp;gt; PED[&amp;quot;Pedidos&amp;quot;]
-CAN[&amp;quot;Atendimentos de balcão e delivery&amp;quot;] --&amp;gt; PED
-E --&amp;gt; CAN
-PED --&amp;gt; ITEM[&amp;quot;Itens do pedido&amp;quot;]
-CAT --&amp;gt; ITEM
-PED --&amp;gt; PG[&amp;quot;Pagamentos&amp;quot;]
-AT --&amp;gt; CONTA[&amp;quot;Contas de mesa&amp;quot;]
-CONTA --&amp;gt; PG
-EXT --&amp;gt; EXTP[&amp;quot;Eventos, pedidos externos e logs&amp;quot;]
+    M --&gt; AT[&quot;Atendimentos&quot;]
+    P --&gt; AT
+    AT --&gt; PED[&quot;Pedidos&quot;]
+    CAN[&quot;Atendimentos de balcão e delivery&quot;] --&gt; PED
+    E --&gt; CAN
+    PED --&gt; ITEM[&quot;Itens do pedido&quot;]
+    CAT --&gt; ITEM
+    PED --&gt; PG[&quot;Pagamentos&quot;]
+    AT --&gt; CONTA[&quot;Contas de mesa&quot;]
+    CONTA --&gt; PG
+    EXT --&gt; EXTP[&quot;Eventos, pedidos externos e logs&quot;]
 
-classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
-class E root
-class P,M,CAT,C,AT,PED,CAN,ITEM,PG,CONTA,EXT,EXTP,LOJA data
-class U,FIN,AUD control&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class E root
+    class P,M,CAT,C,AT,PED,CAN,ITEM,PG,CONTA,EXT,EXTP,LOJA data
+    class U,FIN,AUD control</pre></div>
 <p>A empresa é o contexto central para os dados operacionais. A estrutura relaciona estabelecimento, usuários, períodos, atendimentos, pedidos, pagamentos e integrações. O diagrama sintetiza os principais relacionamentos da operação.</p>
 <h3>5. Capacidades técnicas e evolução</h3>
 <table>

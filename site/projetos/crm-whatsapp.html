@@ -41,13 +41,12 @@
     CRM --&gt; LOG[&quot;Eventos de atendimento&quot;]
     LOG --&gt; DB
 
-<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
-class CRM,AUTH,TEN,QUEUE,BOT,SEND,CHECK core
-class CLIENT,META,EVENT,TEAM,UI interface
-class DB,LOG storage&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef interface fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    classDef storage fill:#fef3c7,stroke:#d97706,color:#78350f
+    class CRM,AUTH,TEN,QUEUE,BOT,SEND,CHECK core
+    class CLIENT,META,EVENT,TEAM,UI interface
+    class DB,LOG storage</pre></div>
 <table>
 <thead>
 <tr>
@@ -96,11 +95,10 @@ class DB,LOG storage&lt;/pre&gt;&lt;/div&gt;
     I &amp; L &amp; M -.-&gt; N[&quot;Registro dos eventos&quot;]
     M --&gt; O[&quot;Histórico preservado&quot;]
 
-<pre><code>classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
-class A,B,D,E,F,G,H,I,K,L,M,O core
-class C,J,N control&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef core fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef control fill:#fef3c7,stroke:#d97706,color:#78350f
+    class A,B,D,E,F,G,H,I,K,L,M,O core
+    class C,J,N control</pre></div>
 <p>O fluxo acima resume a triagem, continuidade de conversas, atribuição, transferência, resposta e encerramento. As regras dependem da configuração de cada empresa e do estado da conversa.</p>
 <h3>3. Organização multiempresa</h3>
 <div class="diagram"><pre class="mermaid">flowchart TD
@@ -118,11 +116,10 @@ class C,J,N control&lt;/pre&gt;&lt;/div&gt;
     CONV --&gt; EV[&quot;Eventos do atendimento&quot;]
     AGENT -.-&gt; CONV
 
-<pre><code>classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
-classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-class E root
-class CH,MEMBERS,USERS,DEPT,AGENT,CONTACT,CONV,MSG,EV data&lt;/pre&gt;&lt;/div&gt;
-</code></pre>
+    classDef root fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef data fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
+    class E root
+    class CH,MEMBERS,USERS,DEPT,AGENT,CONTACT,CONV,MSG,EV data</pre></div>
 <h3>4. Recursos e evolução</h3>
 <table>
 <thead>
